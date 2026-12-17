@@ -20,11 +20,14 @@ You may share and adapt covered material for any purpose, including commercial u
 
 For reproducibility, please distinguish captured results from deliberately introduced faults. The license covers only rights the creator can grant. It makes no claim of exclusive rights in facts or model output. Third-party rights, public-domain material and statutory exceptions remain unaffected.
 
-## AI-generated portrait
+## Archival photograph
 
-The fictional portrait in `src/plate.jpg` and its embedded copy in `index.html` are separate from the CC BY 4.0 materials. To the extent the creator holds rights in the portrait, you may display and redistribute it with the Frame 17 repository or viewer. Please retain the AI-generated image label. No separate license for standalone portrait reuse is granted here. No claim is made that the image is protected in every jurisdiction.
+The archival photograph depicts real musicians and serves only as a public-domain illustration for this fictional experiment. None of the people pictured submitted a withdrawal request.
 
-You may remove or replace the portrait. Its terms impose no conditions on using, modifying or redistributing the software under MPL 2.0.
+- Title: [Portrait of Teddy Kaye, Vivien Garry, and Arv(in) Charles Garrison, New York, N.Y., between 1946 and 1948]
+- Photographer: William P. Gottlieb
+- Credit line: William P. Gottlieb/Ira and Leonore S. Gershwin Fund Collection, Music Division, Library of Congress (https://www.loc.gov/resource/music.musgottlieb-03041/)
+- Rights: Public domain (entered the public domain February 16, 2010 per William P. Gottlieb's wishes; Library of Congress "No known copyright restrictions").
 
 ## Static package
 

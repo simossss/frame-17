@@ -26,9 +26,9 @@ jobs:
         run: |
           set -eu
           python3 verify.py
-          git diff --exit-code -- index.html evidence
+          git diff --exit-code -- index.html sandbox.html evidence
           mkdir _site
-          cp index.html LICENSE DISTRIBUTION.md _site/
+          cp index.html sandbox.html LICENSE DISTRIBUTION.md _site/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

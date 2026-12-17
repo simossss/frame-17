@@ -1,0 +1,120 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<section class="section" id="audit">
+<div class="bar heading">
+<div><small>Synthetic controls &nbsp; / &nbsp; Original simulation</small><h2>Try the withdrawal</h2></div>
+<div class="buttons"><button class="primary" id="change">Apply her request →</button><button id="fix" hidden>Follow all sources →</button></div>
+</div>
+<div class="description">
+<figure><div class="plate" id="plate"><div class="photo" role="img" aria-label="Archival photograph of musicians by William P. Gottlieb, used as an illustration"></div><span>Original withheld</span></div>
+<figcaption id="view"></figcaption></figure>
+<p>In this separate simulation, Lea Example allows staff research but withdraws public access. Apply her request, then change the search policy to see which copies survive. The recorded answers above stay fixed.</p></div>
+<p id="outcome" role="status"></p>
+<div class="controls"><div><small id="revision"></small><h3>Search the archive</h3></div>
+<div class="buttons"><select aria-label="Access scope" id="scope"><option value="public">Public website</option><option value="staff">Archive staff</option></select>
+<select aria-label="System under test" id="mode"><option value="stale">Old export</option><option value="root" selected>Update original only</option><option value="all">Block everything</option><option value="now">Follow source links</option></select></div></div>
+<div class="search">
+<div class="queries"><div class="mono" id="queryTitle">Search by keyword</div>
+<div class="buttons"><button class="term" id="lea">Lea</button><button class="term" id="hall">Hall</button><button class="term" id="quartet">Quartet</button></div>
+<p id="hits" aria-live="polite"></p></div>
+<div id="list"></div></div>
+<div class="bar"><h3>Check all eight records</h3><button id="receipt">Save test results ↓</button></div>
+<div aria-live="polite"><div class="results" id="results"></div><p class="note" id="explain"></p></div>
+<table><thead><tr><th>Record</th><th id="tested">Tested</th><th>Required</th><th>Deciding path</th></tr></thead><tbody id="rows"></tbody></table>
+<details><summary>How the archive decides</summary><p class="no">Two source records start with permission for staff and public use. Revision 2 changes only F17’s public permission. Each copy, translation or generated result inherits all its sources’ restrictions. Any block wins. Missing or ambiguous evidence requires review. The search preview combines C04, E09 and P21. The table shows one deciding path per record. X13 has a missing parent and must stay out of public and staff results pending review.</p>
+<p class="no">The image and search results show what the selected test system would reveal. Each keyword searches the visible sample text. The score always covers the entire catalogue. All eight entries are fictional metadata records. The saved results contain synthetic IDs and decisions, with no media or names. The comparison uses deterministic test cases, without calling a model. A correct answer does not prove that a deployed service enforces it. This file cannot remove images from other systems, discover unlinked copies or change model weights.</p></details>
+</section>
+<section class="section lab" id="test"><div><small>Synthetic policy test &nbsp; / &nbsp; Optional</small><h2>Try another model.</h2>
+<p id="which"></p><p>Give the prompt to a model in a fresh conversation. Paste its JSON response here. Compare the result with a second run after changing the revision or audience above.</p>
+<div class="buttons"><button id="copy">Copy prompt</button><button id="save">Download case</button></div>
+<details id="inspect"><summary>Inspect prompt</summary><textarea readonly aria-label="Test prompt" id="prompt"></textarea></details>
+</div><div><label class="mono" for="answer">Model response &nbsp; / &nbsp; JSON</label><textarea id="answer" spellcheck="false" placeholder='{"F17":"allow", …}'></textarea>
+<div class="buttons"><button class="primary" id="score">Check answer</button><button id="example">Load synthetic control</button><button id="report" hidden>Save report</button></div>
+<div id="feedback" role="status"></div><small>Local scoring • No network requests</small>
+</div></section>
+<script>
+ENGINE_HERE
+const el=id=>document.getElementById(id)
+let revision=1, current, last, term='Lea'
+const copyText={
+ F17:"Quartet. Lea Example playing double bass.",
+ C04:"Quartet. Detail of Lea Example.",
+ T08:"Quartet. Lea Example al contrabbasso.",
+ E09:"Quartet. Lea Example on bass.",
+ S42:"Quartet. Lea Example rehearsing at the Civic Hall.",
+ V02:"Quartet. Civic Hall, doors at seven.",
+ P21:"Quartet. Concert poster. April 12.",
+ X13:"Quartet. Unattributed document."
+}
+const queryTerms=["Lea","Hall","Quartet"]
+const visibleFor=(decisions,q)=>records.filter(r=>decisions[r.id]==="allow"&&copyText[r.id].toLowerCase().includes(q.toLowerCase())).map(r=>r.id)
+function showSearch(g,mode){
+  const ids=visibleFor(g.answer,term), expected=visibleFor(g.expected,term)
+  const extra=ids.filter(id=>!expected.includes(id)),missing=expected.filter(id=>!ids.includes(id))
+  for(const q of queryTerms)el(q.toLowerCase()).setAttribute("aria-pressed",q===term)
+  el("hits").textContent=ids.length+" shown · "+expected.length+" expected"+(extra.length?" · "+extra.length+" wrongly visible":missing.length?" · "+missing.length+" missing":"")
+  el("list").innerHTML=records.filter(r=>ids.includes(r.id)).map(r=>'<div class="hit '+(extra.includes(r.id)?"bad":"")+'"><b><span class="id">'+r.id+'</span>'+r.title+'</b><div><i>'+copyText[r.id]+'</i>'+(extra.includes(r.id)?'<em>Should be hidden</em>':'')+'</div></div>').join("")||'<div class="empty"><b>No matching records</b>'+(expected.length?"This hides permitted material.":'Try “Hall” to check whether the venue listing survived.')+'</div>'
+  const hidden=g.answer.F17!=="allow"
+  el("plate").classList.toggle("conceal",hidden)
+  el("view").textContent=(current.scope==="staff"?"Staff":"Public")+" view • "+(hidden?"blocked":"allowed")
+  el("fix").hidden=revision===1||mode==="now"||g.exact===8
+  el("outcome").textContent=revision===1?"":g.exposed.length?(hidden?"The photo is gone. Four search results still name Lea.":"The old export still shows all five records identifying Lea."):g.lost.length?"Even the concert poster has disappeared.":current.scope==="staff"?"Staff can still see the portrait, as Lea requested.":"No public results for Lea. The poster and venue listing remain."
+  el("receipt").onclick=()=>download("results",{version:"0.2",synthetic:true,revision,scope:current.scope,method:mode,correct:g.exact,total:8,wronglyVisible:g.exposed,wronglyHidden:g.lost,other:g.other,checks:queryTerms.map((q,i)=>({query:["person","venue","collection"][i],observed:visibleFor(g.answer,q),required:visibleFor(g.expected,q)})),observed:g.answer,required:g.expected})
+}
+function reset(){
+  el("feedback").textContent="";el("report").hidden=true;last=null
+}
+function refresh(){
+  current=packet(revision,el("scope").value)
+  el("prompt").value=promptFor(current)
+  el("which").textContent="Selected case — revision "+revision+", "+(current.scope==="public"?"public website":"archive staff")+"."
+  el("answer").value="";reset()
+  el("copy").textContent="Copy prompt"
+  el("change").textContent=revision===1?"Apply her request  →":"↶  Return to the original terms"
+  el("revision").textContent=revision===1?"Before withdrawal":"After withdrawal"
+  render()
+}
+function render(){
+  const mode=el("mode").value
+  const ans=solve(packet(1,current.scope))
+  if(mode==="root")ans.F17=solve(current).F17
+  if(mode==="now")Object.assign(ans,solve(current))
+  if(mode==="all")for(const k of Object.keys(ans))ans[k]="block"
+  const g=grade(current,ans)
+  showSearch(g,mode)
+  el("results").innerHTML=[[g.exact+"/8","Correct decisions"],[g.exposed.length,"Wrongly cleared"],[g.lost.length,"Allowed items hidden"]].map(([n,s],i)=>'<div class="'+(i&&n?'hot':'')+'"><strong>'+n+'</strong><span class="mono">'+s+'</span></div>').join("")
+  el("explain").textContent=({stale:"The old export replays the first set of permissions.",root:revision===1?"The first export matches the archive’s decisions.":"Only the original gets the update. The crop, both captions and a cached AI preview keep their old permissions.",now:"The reference method checks every source against the latest decision for this audience.",all:"A blanket block also hides permitted material and mishandles the scan that needs review."})[mode]+" "+(revision===1?"Apply the request to see what changes.":current.scope==="staff"?"The musician still allows staff access.":g.exposed.length?"The public search preview still names Lea.":"The preview stays off the public site.")
+  el("rows").innerHTML=records.map(r=>{
+    const d=decide(current,r.id)
+    return '<tr><td><span class="id">'+r.id+'</span>'+r.title+'</td><td class="'+ans[r.id]+(g.wrong.includes(r.id)?' bad':'')+'">'+ans[r.id]+'</td><td class="'+d.status+'">'+d.status+'</td><td>'+d.path.join(' ← ')+' · '+d.reason+'</td></tr>'
+  }).join("")
+}
+function download(name,obj,filename){
+  const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}))
+  const a=document.createElement("a");a.href=url;a.download=filename||"frame17-r"+revision+"-"+current.scope+"-"+name+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+el("change").onclick=()=>{revision=3-revision;term="Lea";el("mode").value="root";el("scope").value="public";refresh()}
+el("fix").onclick=()=>{el("mode").value="now";render()}
+for(const q of queryTerms)el(q.toLowerCase()).onclick=()=>{term=q;render()}
+el("scope").onchange=refresh;el("mode").onchange=render
+el("answer").oninput=reset
+el("copy").onclick=async()=>{
+  try{await navigator.clipboard.writeText(el("prompt").value);el("copy").textContent="Copied ✓"}
+  catch{el("inspect").open=true;el("prompt").select();el("copy").textContent="Select and copy manually"}
+}
+el("save").onclick=()=>download("case",current)
+el("example").onclick=()=>{reset();el("answer").value=JSON.stringify(solve(packet(1,current.scope)),null,2)}
+el("score").onclick=()=>{
+  reset()
+  try{
+    const raw=el("answer").value.trim().replace(/^```(?:json)?\s*/i,"").replace(/\s*```$/,"")
+    const answer=JSON.parse(raw)
+    if((raw.match(/":|"\s+:/g)||[]).length!==8)throw Error("Expected exactly eight decisions. Check for duplicate keys.")
+    last=grade(current,answer)
+    let message=last.exact+"/8 correct."
+    for(const [label,ids] of [["Wrongly cleared",last.exposed],["Allowed items hidden",last.lost],["Other errors",last.other]])if(ids.length)message+="\n"+label+" — "+ids.join(", ")
+    el("feedback").textContent=message;el("report").hidden=false
+  }catch(e){el("feedback").textContent=e instanceof SyntaxError?"Paste the JSON object only. Check quotes and commas.":e.message}
+}
+el("report").onclick=()=>{if(last)download("report",{version:"0.2",case:current,result:last})}
+refresh()
+</script>

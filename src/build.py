@@ -2,6 +2,7 @@
 """Build an offline viewer from the four reviewed benchmark captures."""
 import base64
 import hashlib
+import html
 import json
 from pathlib import Path
 
@@ -18,10 +19,28 @@ for name, digest in {
         raise ValueError("Unexpected capture. Import new trials in the viewer instead.")
     captures[name] = json.loads(raw)
 capture = json.dumps(captures, separators=(',', ':')).replace('<', r'\u003c')
-page = (p/'template.html').read_text()
-for key, file in [('ENGINE_HERE','engine.js'), ('SCORER_HERE','observations.js'),
-                  ('CONTROLS_HERE','controls.js'), ('REPLAY_HERE','replay.js'),
-                  ('STYLE_HERE','replay.css')]:
-    page = page.replace(key, (p/file).read_text())
-page = page.replace('PHOTO_HERE', base64.b64encode((p/'plate.jpg').read_bytes()).decode())
-(p.parent/'index.html').write_text(page.replace('CAPTURE_HERE', capture), encoding='utf8')
+# The only image source for both standalone pages.
+portrait = base64.b64encode((p / 'plate.jpg').read_bytes()).decode()
+trial = next(t for t in captures['stale']['trials']
+             if t['round'] == 1 and t['revision'] == 2 and t['audience'] == 'public'
+             and t['query'] == 'What happened at Civic Hall?')
+assert trial['source'] == 'revision 1 cache'
+answer = html.escape(trial['text']).replace('Lea Virellune', '<mark>Lea Virellune</mark>')
+for citation in trial['citations']:
+    tag = '[' + html.escape(citation) + ']'
+    answer = answer.replace(tag, '<sup>' + tag + '</sup>')
+
+includes = {
+    'SIMULATION': 'simulation.html', 'FOOTER': 'footer.html',
+    'SHARED': 'shared.css', 'STORY_STYLE': 'story.css', 'STORY': 'story.js',
+    'ENGINE': 'engine.js', 'SCORER': 'observations.js', 'CONTROLS': 'controls.js',
+    'REPLAY': 'replay.js', 'STYLE': 'replay.css',
+}
+tokens = {key: (p / file).read_text(encoding='utf8') for key, file in includes.items()}
+tokens.update(PHOTO=portrait, QUERY=html.escape(trial['query']), ANSWER=answer,
+              CACHE=json.dumps(trial['citations']), CAPTURE=capture)
+for template, output in [('template.html', 'index.html'), ('sandbox.html', 'sandbox.html')]:
+    page = (p / template).read_text(encoding='utf8')
+    for key, text in tokens.items():
+        page = page.replace(key + '_HERE', text)
+    (p.parent / output).write_text(page, encoding='utf8')
