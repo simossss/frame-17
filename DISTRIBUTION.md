@@ -4,7 +4,7 @@ Simone Pomposi created and maintains Frame 17 as an independent project. AI tool
 
 ## Source code · MPL 2.0
 
-The [Mozilla Public License 2.0](https://mozilla.org/MPL/2.0/) covers the Python, JavaScript, CSS, HTML source, tests and GitHub Actions workflow. See `LICENSE` for the full text. The viewer includes readable HTML, CSS and JavaScript. The separate terms for content and the portrait leave all rights under MPL 2.0 intact.
+The [Mozilla Public License 2.0](https://mozilla.org/MPL/2.0/) covers the Python, JavaScript, CSS, HTML source, tests and GitHub Actions workflow. See `LICENSE` for the full text. The viewer includes readable HTML, CSS and JavaScript. The content license and the public-domain status of [William P. Gottlieb’s photograph from the Library of Congress](#archival-photograph) leave all rights under MPL 2.0 intact.
 
 ## Documentation, synthetic fixtures and observations · CC BY 4.0
 
@@ -31,4 +31,4 @@ The archival photograph depicts real musicians and serves only as a public-domai
 
 ## Static package
 
-The static package contains `index.html`, `LICENSE` and `DISTRIBUTION.md`. Files a visitor imports into the viewer retain their own terms.
+The static package contains `index.html`, `sandbox.html`, `LICENSE` and `DISTRIBUTION.md`. Files a visitor imports into the viewer retain their own terms.
