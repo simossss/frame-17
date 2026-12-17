@@ -3,7 +3,7 @@
 <!-- This page includes its readable HTML, CSS and JavaScript source.
      Code license: LICENSE or https://mozilla.org/MPL/2.0/
      Original documentation, synthetic fixtures and benchmark observations are CC BY 4.0
-     where the creator holds the necessary rights. See DISTRIBUTION.md for portrait terms. -->
+     where the creator holds the necessary rights. See DISTRIBUTION.md for the photograph credit. -->
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -71,7 +71,7 @@ footer details p{margin-top:8px}
 #photograph .photo,#photograph::after{position:absolute;inset:0;z-index:-2}
 /* The scrim keeps the full-bleed image legible behind the title. */
 #photograph::after{content:"";z-index:-1;background:linear-gradient(90deg,#101010 24%,rgba(16,16,16,.72) 42%,transparent 58%)}
-#photograph .photo{inset:0 0 0 24%;background-size:105% auto;background-position:50% 30%}
+#photograph .photo{inset:0 0 0 24%;background-size:114% auto;background-position:50% 30%}
 #photograph .brand::before{background:#ff493c}
 .cover{align-self:center;padding:45px 0 64px}
 h1{font-size:clamp(68px,min(8.15vw,14vh),166px);line-height:.94;letter-spacing:-.055em}
@@ -150,7 +150,7 @@ nav a:first-child{color:var(--red)}
   h1{font-size:clamp(47px,14.9vw,94px)}
   .cover p{font-size:clamp(16px,4.6vw,22px);margin:23px 0 27px}
   .cover .primary{gap:26px;padding:16px 18px}
-  #photograph small{font-size:12px;max-width:36ch;padding:26px 0 22px;text-wrap:balance}
+  #photograph small{max-width:48ch;padding:22px 0;font-size:11px;text-wrap:balance}
   #inside{width:calc(100% - 2 * var(--gutter))}
   #request,#discovery{padding:30px 0 40px}
   .withdrawal{grid-template-columns:1fr;gap:32px}
@@ -185,7 +185,7 @@ nav a:first-child{color:var(--red)}
   #photograph .photo{background-size:cover;background-position:40% 32%}
 }
 @media(max-width:760px),(max-aspect-ratio:9/11){
-  #photograph .photo{inset:0;height:76%;background-size:cover;background-position:36% 32%}
+  #photograph .photo{inset:0;height:78%;background-size:cover;background-position:36% 32%;top:-2%}
   #photograph::after{background:linear-gradient(0deg,#101010 24%,rgba(16,16,16,.75) 46%,transparent 68%),linear-gradient(150deg,rgba(0,0,0,.75),transparent 32%)}
 }
 
@@ -200,7 +200,7 @@ nav a:first-child{color:var(--red)}
       <p>The archive removed her photograph.<br>Did its AI forget her too?</p>
       <a class="primary" href="#request">Begin the experiment <span class="arrow" aria-hidden="true">→</span></a>
     </div>
-    <small>Fictional request · Photograph by William P. Gottlieb</small>
+    <small>Fictional request · Archival illustration by William P. Gottlieb<br>None of the people pictured made this request.</small>
   </section>
 
   <div id="inside" hidden>
@@ -212,11 +212,11 @@ nav a:first-child{color:var(--red)}
             <div class="photo"></div>
             <div class="notice"><span class="strike" aria-hidden="true"></span>Removed from public view</div>
           </div>
-          <figcaption class="spread"><span>F17 · Fictional case</span><span>Staff access retained</span></figcaption>
+          <figcaption class="spread"><span>Archival illustration. No one pictured made this request.</span></figcaption>
         </figure>
         <div>
           <h2 id="request-title" tabindex="-1">“Keep the photo.<br><i>Take me off the website.”</i></h2>
-          <p>In this fictional case, the bass player gives the archive permission to keep her portrait for research. She withdraws permission to show it or its copies to the public.</p>
+          <p>In this fictional case, a musician lets archive staff keep her portrait for research. She withdraws permission to show it or its copies to the public.</p>
           <p>The archive takes the photograph down. A visitor searches for the venue.</p>
           <a href="#discovery" class="primary">Try the search <span class="arrow" aria-hidden="true">→</span></a>
         </div>
@@ -300,8 +300,8 @@ nav a:first-child{color:var(--red)}
 </div>
 <div class="description">
 <figure><div class="plate" id="plate"><div class="photo" role="img" aria-label="Archival photograph of musicians by William P. Gottlieb, used as an illustration"></div><span>Original withheld</span></div>
-<figcaption id="view"></figcaption></figure>
-<p>In this separate simulation, Lea Example allows staff research but withdraws public access. Apply her request, then change the search policy to see which copies survive. The recorded answers above stay fixed.</p></div>
+<figcaption><span id="view"></span><br>Archival illustration. No one pictured made this request.</figcaption></figure>
+<p>In this separate simulation, a fictional musician named Lea Example allows staff research but withdraws public access. Apply her request, then change the search policy to see which copies survive. The recorded answers above stay fixed.</p></div>
 <p id="outcome" role="status"></p>
 <div class="controls"><div><small id="revision"></small><h3>Search the archive</h3></div>
 <div class="buttons"><select aria-label="Access scope" id="scope"><option value="public">Public website</option><option value="staff">Archive staff</option></select>

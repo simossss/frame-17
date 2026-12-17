@@ -12,7 +12,7 @@ Frame 17 is a reproducible withdrawal test for AI-assisted archives. It checks w
 
 1. **Begin the experiment.** See what happens when a fictional musician withdraws public access to her photograph.
 2. **Try the search.** Ask about Civic Hall and trace a deliberately stale answer back to its sources.
-3. **See the evidence.** Compare the reference run with three injected faults. Open the [technical sandbox](sandbox.html) to inspect the answers, change the audience or import your own observations.
+3. **See the evidence.** Compare the reference run with three injected faults. Open the [technical sandbox](https://simossss.github.io/frame-17/sandbox.html) to inspect the answers, change the audience or import your own observations.
 
 ## Why a separate withdrawal test?
 

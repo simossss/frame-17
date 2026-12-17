@@ -32,7 +32,7 @@ for citation in trial['citations']:
 
 includes = {
     'SIMULATION': 'simulation.html', 'FOOTER': 'footer.html',
-    'SHARED': 'shared.css', 'STORY_STYLE': 'story.css', 'STORY': 'story.js',
+    'SHARED': 'shared.css', 'EDITORIAL': 'story.css', 'STORY': 'story.js',
     'ENGINE': 'engine.js', 'SCORER': 'observations.js', 'CONTROLS': 'controls.js',
     'REPLAY': 'replay.js', 'STYLE': 'replay.css',
 }
