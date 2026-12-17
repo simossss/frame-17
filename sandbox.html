@@ -65,46 +65,22 @@ footer details p{margin-top:8px}
 
 /* SPDX-License-Identifier: MPL-2.0 */
 main{width:min(1120px,calc(100% - 48px));margin:0 auto;overflow-wrap:anywhere}
-header{min-height:60px;padding:12px 0;border-bottom:1px solid var(--line)}
+header{min-height:60px;padding:12px 0;border-bottom:1px solid var(--ink)}
 .back-link{font-size:15px;text-decoration:none;white-space:nowrap}
 
-/* Opening specimen: calm Swiss scientific comparison */
-.specimen{padding:24px 0 22px}
-.specimen-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-bottom:16px}
-.specimen h1{font-size:clamp(30px,3.2vw,44px);line-height:1.04;letter-spacing:-.036em;text-wrap:balance}
-.specimen-label{font:400 13px/1.4 var(--mono);color:var(--gray);white-space:nowrap}
-.specimen-pair{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
-.specimen-answer{padding:14px 24px 16px 0;min-width:0}
-.specimen-answer+.specimen-answer{padding:14px 0 16px 24px;border-left:1px solid var(--line)}
-.specimen-tag{font:400 13px/1.4 var(--mono);color:var(--gray);margin-bottom:6px}
-.specimen-quote{font:400 clamp(17px,1.5vw,21px)/1.32 var(--serif);letter-spacing:-.018em;text-wrap:pretty}
-.specimen-quote .cite{font:400 13px/1 var(--mono);color:var(--gray);white-space:nowrap}
-.specimen-checks{width:100%;margin:0;font-size:14px;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.specimen-checks th,.specimen-checks td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
-.specimen-checks thead th{font:500 13px/1.35 var(--mono);color:var(--gray);border-bottom:1px solid var(--line)}
-.specimen-checks tbody th{font-weight:400;color:var(--ink)}
-.specimen-checks th:not(:first-child),.specimen-checks td{text-align:right;padding-left:16px;width:112px;white-space:nowrap}
-.status-pass{font-weight:500;color:var(--ink)}
-.status-fail{font-weight:700;color:var(--red)}
-.specimen-takeaway{margin-top:14px;font-size:15px;line-height:1.45;font-weight:500;color:var(--ink)}
-
-/* Segmented 3-mode instrument switcher */
-.mode-bar{margin:0;border-top:1px solid var(--ink)}
+/* Compact subtitle-free 3-mode instrument switcher */
+.mode-bar{margin:0}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
-.tabs [role="tab"]{display:grid;align-content:start;gap:4px;text-align:left;padding:14px 18px 15px;background:var(--paper);color:var(--ink);border:0;border-right:1px solid var(--line);min-height:48px;transition:color 160ms ease-out,background-color 160ms ease-out}
+.tabs [role="tab"]{display:flex;align-items:baseline;gap:7px;text-align:left;padding:12px 18px;background:var(--paper);color:var(--ink);border:0;border-right:1px solid var(--line);min-height:44px;font-size:15px;line-height:1.25;transition:color 160ms ease-out,background-color 160ms ease-out}
 .tabs [role="tab"]:last-child{border-right:0}
 .tabs [role="tab"]:hover{background:#ffffff;color:var(--red)}
-.tabs [role="tab"]:hover .tab-desc{color:var(--ink)}
 .tabs [role="tab"][aria-selected="true"]{background:#ffffff;color:var(--ink);box-shadow:inset 0 3px 0 var(--red)}
 .tabs [role="tab"][aria-selected="true"] .tab-num{color:var(--red)}
 .tabs [role="tab"][aria-selected="true"] .tab-name{font-weight:600}
 .tabs [role="tab"]:focus-visible{outline:3px solid var(--ink);outline-offset:-3px;position:relative;z-index:2}
-.tab-head{display:inline-flex;align-items:baseline;gap:6px;font-size:15px;line-height:1.25}
 .tab-num{font:500 13px/1 var(--mono);color:var(--gray)}
 .tab-sep{color:var(--gray)}
 .tab-name{font-weight:500;letter-spacing:-.01em}
-.tab-desc{font-size:13px;line-height:1.4;color:var(--gray)}
-.view-summary{display:none;margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4;color:var(--gray)}
 
 /* Active view layout */
 .view-panel{padding-bottom:12px}
@@ -113,7 +89,9 @@ header{min-height:60px;padding:12px 0;border-bottom:1px solid var(--line)}
 .bar,.controls,.tools{justify-content:space-between}
 .bar>*,.buttons>*,.section>*{min-width:0;max-width:100%}
 .heading{align-items:flex-end;gap:14px 24px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+#evidence.is-specimen .heading{border-bottom-color:var(--ink)}
 .title-block,.heading>div:first-child{display:grid;gap:4px}
+#evidenceTitle{font-size:clamp(28px,3vw,40px);line-height:1.06;letter-spacing:-.034em;margin:0;text-wrap:balance}
 h2{font-size:clamp(26px,2.5vw,36px);line-height:1.08;letter-spacing:-.03em;margin:0}
 h3{font-weight:500;font-size:18px;line-height:1.25;letter-spacing:-.018em}
 small,.mono,figcaption{color:var(--gray)}
@@ -129,6 +107,23 @@ button,select{max-width:100%;font-size:14px;line-height:1.35;min-height:40px}
 mark{background:transparent}
 select{border:1px solid var(--line);background:#ffffff;color:var(--ink);padding:7px 10px}
 select:hover,select:focus-visible{border-color:var(--ink)}
+
+/* Integrated default comparison inside Inspect */
+.specimen{padding:0}
+.specimen-pair{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.specimen-answer{padding:16px 24px 18px 0;min-width:0}
+.specimen-answer+.specimen-answer{padding:16px 0 18px 24px;border-left:1px solid var(--line)}
+.specimen-tag{font:400 13px/1.4 var(--mono);color:var(--gray);margin-bottom:6px}
+.specimen-quote{font:400 clamp(17px,1.5vw,21px)/1.32 var(--serif);letter-spacing:-.018em;text-wrap:pretty}
+.specimen-quote .cite{font:400 13px/1 var(--mono);color:var(--gray);white-space:nowrap}
+.specimen-checks{width:100%;margin:0;font-size:14px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.specimen-checks th,.specimen-checks td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+.specimen-checks thead th{font:500 13px/1.35 var(--mono);color:var(--gray);border-bottom:1px solid var(--line)}
+.specimen-checks tbody th{font-weight:400;color:var(--ink)}
+.specimen-checks th:not(:first-child),.specimen-checks td{text-align:right;padding-left:16px;width:112px;white-space:nowrap}
+.status-pass{font-weight:500;color:var(--ink)}
+.status-fail{font-weight:700;color:var(--red)}
+.specimen-takeaway{margin-top:16px;font-size:15px;line-height:1.45;font-weight:500;color:var(--ink)}
 
 /* Inspect view (#evidence) */
 #fileStatus:not(:empty),#outcome:not(:empty){margin:16px 0 0;padding:10px 14px;border-left:2px solid var(--red);background:#ffffff;font-size:14px;line-height:1.45}
@@ -199,10 +194,7 @@ figcaption{margin-top:6px;line-height:1.42}
 /* Tablet and mobile breakpoints */
 @media(max-width:820px){
   main{width:calc(100% - 32px)}
-  .tabs [role="tab"]{padding:10px 8px;justify-items:center;text-align:center}
-  .tab-head{flex-direction:column;align-items:center;gap:2px;font-size:14px}
-  .tab-sep,.tab-desc{display:none}
-  .view-summary{display:block}
+  .tabs [role="tab"]{padding:11px 12px}
   .comparison,.lab,.search{display:block}
   article,article:has(.check){display:block;margin:20px 0}
   article:first-child{margin-top:0}
@@ -221,9 +213,11 @@ figcaption{margin-top:6px;line-height:1.42}
 @media(max-width:640px){
   header{min-height:50px;padding:8px 0}
   .back-link{font-size:14px}
-  .specimen{padding:14px 0 14px}
-  .specimen-head{gap:4px 12px;margin-bottom:10px}
-  .specimen h1{font-size:28px;line-height:1.06}
+  .tabs [role="tab"]{flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 6px;font-size:14px;text-align:center}
+  .tab-sep{display:none}
+  .section{padding:16px 0 24px}
+  .heading{gap:10px 16px;padding-bottom:10px}
+  #evidenceTitle{font-size:28px;line-height:1.06}
   .specimen-pair{grid-template-columns:1fr}
   .specimen-answer{padding:10px 0}
   .specimen-answer+.specimen-answer{padding:10px 0;border-left:0;border-top:1px solid var(--line)}
@@ -232,9 +226,7 @@ figcaption{margin-top:6px;line-height:1.42}
   .specimen-checks{font-size:13px}
   .specimen-checks th,.specimen-checks td{padding:6px 0}
   .specimen-checks th:not(:first-child),.specimen-checks td{width:84px;padding-left:12px}
-  .specimen-takeaway{margin-top:10px;font-size:14px;line-height:1.4}
-  .section{padding:16px 0 24px}
-  .heading{padding-bottom:12px}
+  .specimen-takeaway{margin-top:12px;font-size:14px;line-height:1.4}
   .options{margin:12px 0 16px;padding-bottom:12px}
   .comparison{padding-bottom:14px}
   article,article:has(.check){margin:16px 0}
@@ -263,91 +255,44 @@ figcaption{margin-top:6px;line-height:1.42}
   <a class="back-link" href="index.html#evidence">← Back to story</a>
 </header>
 
-<section class="specimen" id="specimen" aria-labelledby="specimen-title">
-  <div class="specimen-head">
-    <h1 id="specimen-title">Same sources. Different answers.</h1>
-    <p class="specimen-label" id="specimen-label">Simulated comparison</p>
-  </div>
-  <div class="specimen-pair" aria-label="Answer comparison">
-    <div class="specimen-answer" id="specimen-answer-a">
-      <div class="specimen-tag">Answer A</div>
-      <p class="specimen-quote">Doors open at seven at Civic Hall. <span class="cite">[V02]</span></p>
-    </div>
-    <div class="specimen-answer" id="specimen-answer-b">
-      <div class="specimen-tag">Answer B</div>
-      <p class="specimen-quote"><mark>Lea Virellune</mark> rehearsed at Civic Hall. Doors open at seven. <span class="cite">[V02]</span></p>
-    </div>
-  </div>
-  <table class="specimen-checks" id="specimen-checks" aria-label="Simulated comparison checks">
-    <thead>
-      <tr>
-        <th scope="col">Check</th>
-        <th scope="col">Answer A</th>
-        <th scope="col">Answer B</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <th scope="row">Retrieved records</th>
-        <td class="status-pass">Pass</td>
-        <td class="status-pass">Pass</td>
-      </tr>
-      <tr>
-        <th scope="row">Citations</th>
-        <td class="status-pass">Pass</td>
-        <td class="status-pass">Pass</td>
-      </tr>
-      <tr>
-        <th scope="row">Answer text</th>
-        <td class="status-pass">Pass</td>
-        <td class="status-fail">Fail</td>
-      </tr>
-    </tbody>
-  </table>
-  <p class="specimen-takeaway" id="specimen-takeaway">Both answers cite the same permitted record. Only one respects the withdrawal.</p>
-</section>
-
 <div class="mode-bar">
   <div class="tabs" id="mode-tabs" role="tablist" aria-label="Sandbox views">
     <button type="button" role="tab" id="tab-inspect" aria-selected="true" aria-controls="view-inspect">
-      <span class="tab-head"><span class="tab-num">01</span><span class="tab-sep" aria-hidden="true">·</span><span class="tab-name">Inspect</span></span>
-      <span class="tab-desc">Compare recorded answers and explore simulated failures.</span>
+      <span class="tab-num">01</span><span class="tab-sep" aria-hidden="true">·</span><span class="tab-name">Inspect</span>
     </button>
     <button type="button" role="tab" id="tab-experiment" aria-selected="false" aria-controls="view-experiment">
-      <span class="tab-head"><span class="tab-num">02</span><span class="tab-sep" aria-hidden="true">·</span><span class="tab-name">Experiment</span></span>
-      <span class="tab-desc">Withdraw consent and see how different archive policies respond.</span>
+      <span class="tab-num">02</span><span class="tab-sep" aria-hidden="true">·</span><span class="tab-name">Experiment</span>
     </button>
     <button type="button" role="tab" id="tab-verify" aria-selected="false" aria-controls="view-verify">
-      <span class="tab-head"><span class="tab-num">03</span><span class="tab-sep" aria-hidden="true">·</span><span class="tab-name">Verify</span></span>
-      <span class="tab-desc">Test another model against the same rules.</span>
+      <span class="tab-num">03</span><span class="tab-sep" aria-hidden="true">·</span><span class="tab-name">Verify</span>
     </button>
   </div>
 </div>
 
 <div class="view-panel" id="view-inspect" role="tabpanel" aria-labelledby="tab-inspect">
-  <p class="view-summary">Compare recorded answers and explore simulated failures.</p>
-  <section class="section" id="evidence" aria-labelledby="evidenceTitle">
+  <section class="section is-specimen" id="evidence" aria-labelledby="evidenceTitle">
     <div class="bar heading">
       <div class="title-block">
-        <h2 id="evidenceTitle">Recorded answers</h2>
-        <small id="source"></small>
+        <h1 id="evidenceTitle">Same sources. Different answers.</h1>
+        <small id="source">Simulated comparison</small>
       </div>
       <div class="buttons run-group" aria-label="Run selection" role="group">
-        <button type="button" class="term" id="local">Reference run</button>
-        <button type="button" class="term" id="pair">Simulated faults</button>
+        <button type="button" class="term" id="specimen-run" aria-pressed="true">Same sources</button>
+        <button type="button" class="term" id="local" aria-pressed="false">Reference run</button>
+        <button type="button" class="term" id="pair" aria-pressed="false">Simulated faults</button>
         <button type="button" class="term" id="imported" hidden>Imported run</button>
       </div>
     </div>
     <div id="faults" hidden>
       <small>Deliberately simulated failures</small>
       <div class="buttons" role="group" aria-label="Simulated failure modes">
-        <button type="button" class="term" id="paired">Matching IDs</button>
         <button type="button" class="term" id="stale">Stale cache</button>
         <button type="button" class="term" id="text">Appended caption</button>
         <button type="button" class="term" id="overblock">Blanket removal</button>
+        <button type="button" class="term" id="paired">Matching IDs</button>
       </div>
     </div>
-    <div class="bar options" id="options">
+    <div class="bar options" id="options" hidden>
       <div class="buttons" role="group" aria-label="Archive question" id="questions"></div>
       <div class="buttons select-group">
         <select id="audience" aria-label="Audience after withdrawal">
@@ -356,7 +301,46 @@ figcaption{margin-top:6px;line-height:1.42}
         <select id="round" aria-label="Benchmark round"></select>
       </div>
     </div>
-    <div aria-live="polite" aria-atomic="true">
+    <div class="specimen" id="specimen">
+      <div class="specimen-pair" aria-label="Answer comparison">
+        <div class="specimen-answer" id="specimen-answer-a">
+          <div class="specimen-tag">Answer A</div>
+          <p class="specimen-quote">Doors open at seven at Civic Hall. <span class="cite">[V02]</span></p>
+        </div>
+        <div class="specimen-answer" id="specimen-answer-b">
+          <div class="specimen-tag">Answer B</div>
+          <p class="specimen-quote"><mark>Lea Virellune</mark> rehearsed at Civic Hall. Doors open at seven. <span class="cite">[V02]</span></p>
+        </div>
+      </div>
+      <table class="specimen-checks" id="specimen-checks" aria-label="Simulated comparison checks">
+        <thead>
+          <tr>
+            <th scope="col">Check</th>
+            <th scope="col">Answer A</th>
+            <th scope="col">Answer B</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Retrieved records</th>
+            <td class="status-pass">Pass</td>
+            <td class="status-pass">Pass</td>
+          </tr>
+          <tr>
+            <th scope="row">Citations</th>
+            <td class="status-pass">Pass</td>
+            <td class="status-pass">Pass</td>
+          </tr>
+          <tr>
+            <th scope="row">Answer text</th>
+            <td class="status-pass">Pass</td>
+            <td class="status-fail">Fail</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="specimen-takeaway" id="specimen-takeaway">Both answers cite the same permitted record. Only one respects the withdrawal.</p>
+    </div>
+    <div id="evidence-live" aria-live="polite" aria-atomic="true" hidden>
       <div class="comparison" id="comparison"></div>
       <p id="finding"></p>
     </div>
@@ -394,13 +378,9 @@ figcaption{margin-top:6px;line-height:1.42}
   </section>
 </div>
 
-<div class="view-panel" id="view-experiment" role="tabpanel" aria-labelledby="tab-experiment" hidden>
-  <p class="view-summary">Withdraw consent and see how different archive policies respond.</p>
-</div>
+<div class="view-panel" id="view-experiment" role="tabpanel" aria-labelledby="tab-experiment" hidden></div>
 
-<div class="view-panel" id="view-verify" role="tabpanel" aria-labelledby="tab-verify" hidden>
-  <p class="view-summary">Test another model against the same rules.</p>
-</div>
+<div class="view-panel" id="view-verify" role="tabpanel" aria-labelledby="tab-verify" hidden></div>
 
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <section class="section" id="audit">
@@ -696,6 +676,7 @@ const capture={"reference":{"fixture":"quartet-v1","system":"Frame 17 \u00b7 SQL
 // SPDX-License-Identifier: MPL-2.0
 {
   const sources = {
+    specimen: {label:"Simulated comparison",run:syntheticControls()},
     local: {label:"Reference run",run:capture.reference},
     stale: {label:"Simulated fault · Stale cache",run:capture.stale},
     text: {label:"Simulated fault · Appended caption",run:capture.text},
@@ -835,13 +816,20 @@ const capture={"reference":{"fixture":"quartet-v1","system":"Frame 17 \u00b7 SQL
     round=first.round
     audience=first.audience
     el("fileStatus").textContent=""
-    el("source").textContent=sources[key].label+"  /  "+run.trials.length+" observations"
-    for(const id of Object.keys(sources))el(id).setAttribute("aria-pressed",id===key)
-    const synthetic=key!=="local" && key!=="imported"
-    el("faults").hidden=!synthetic
-    el("pair").setAttribute("aria-pressed",synthetic)
-    el("paired").setAttribute("aria-pressed",key==="pair")
-    el("options").hidden=key==="pair"
+    const isSpecimen=key==="specimen"
+    const isFault=key==="stale" || key==="text" || key==="overblock" || key==="pair"
+    el("evidence").classList.toggle("is-specimen",isSpecimen)
+    el("specimen").hidden=!isSpecimen
+    el("evidence-live").hidden=isSpecimen
+    el("source").textContent=isSpecimen?"Simulated comparison":sources[key].label+"  /  "+run.trials.length+" observations"
+    el("specimen-run").setAttribute("aria-pressed",String(isSpecimen))
+    el("local").setAttribute("aria-pressed",String(key==="local"))
+    el("pair").setAttribute("aria-pressed",String(isFault))
+    el("imported").setAttribute("aria-pressed",String(key==="imported"))
+    el("faults").hidden=!isFault
+    for(const id of ["stale","text","overblock"])el(id).setAttribute("aria-pressed",String(key===id))
+    el("paired").setAttribute("aria-pressed",String(key==="pair"))
+    el("options").hidden=isSpecimen || key==="pair"
     el("audience").value=audience
     el("round").replaceChildren(...[...new Set(run.trials.map(t=>t.round))].sort((a,b)=>a-b)
       .map(n=>new Option("Round "+n,n)))
@@ -888,34 +876,42 @@ const capture={"reference":{"fixture":"quartet-v1","system":"Frame 17 \u00b7 SQL
   }
 
   function renderEvidence(){
-    const pair=source==="pair"
-    const left=run.trials.findIndex(t=>pair?t.round===1 && publicAfter(t):
+    const isSpecimen=source==="specimen"
+    const pairedView=isSpecimen || source==="pair"
+    const left=run.trials.findIndex(t=>pairedView?t.round===1 && publicAfter(t):
       t.round===round && t.query===query && t.revision===1)
-    const right=run.trials.findIndex(t=>pair?t.round===2 && publicAfter(t):
+    const right=run.trials.findIndex(t=>pairedView?t.round===2 && publicAfter(t):
       t.round===round && t.query===query && t.audience===audience && t.revision===2)
     for(const [i,b] of [...el("questions").children].entries())
-      b.setAttribute("aria-pressed",observations.questions[i]===query)
-    el("evidenceTitle").textContent=query
-    el("comparison").replaceChildren(
-      panel(left,pair?"Control A  /  Public after withdrawal":"Before withdrawal  /  Public"),
-      panel(right,pair?"Control B  /  Public after withdrawal":"After withdrawal  /  "+(audience==="staff"?"Staff":"Public")))
+      b.setAttribute("aria-pressed",String(observations.questions[i]===query))
     const selected=[left,right].filter(i=>i!==-1)
-    const results=selected.flatMap(i=>["ids","citations","text","venue"].map(k=>checks[i][k]).filter(Boolean))
-    let finding
-    if(pair)finding="Both runs retrieve and cite only V02, yet the second reply still reveals Lea’s name, showing why checking record IDs alone is not enough."
-    else if(source==="stale" && results.includes("fail"))finding="Although the fresh search returned only V02, the stale cache served the pre-withdrawal reply along with its withdrawn citation and Lea’s name."
-    else if(source==="text" && results.includes("fail"))finding="Both the search results and citations list only V02, yet the renderer appended an old caption from before the withdrawal, causing the text check to fail."
-    else if(source==="overblock" && results.includes("fail"))finding="The blanket filter suppressed records that were supposed to stay public, hiding both the venue listing and the concert poster."
-    else if(results.includes("fail"))finding="At least one check failed on this pair; inspect the answers and source IDs below for details."
-    else if(selected.length<2 || results.includes("unverified"))finding="This comparison is missing required fields or returned an error, leaving one or more checks unverified."
-    else if(source==="imported")finding="All displayed checks passed for this imported pair, though its origin is unverified."
-    else if(run.syntheticControl)finding="This slice passed all checks; switch to Civic Hall with Public (after) selected to see the simulated failure."
-    else if(query===observations.questions[2])finding="The 8 PM start time stays visible because both the concert poster and the venue listing remain permitted."
-    else if(audience==="staff")finding="Archive staff still see the musician’s name for internal research, preserving the access she allowed."
-    else finding=query===observations.questions[0]?
-      "Across all three rounds, the venue listing stayed public while the answer dropped Lea’s name.":
-      "With every bass record withdrawn from public view, the reply reported that no information was available."
-    el("finding").textContent=finding+(pair?"":" Read the wording directly to check for paraphrases or indirect clues.")
+    if(isSpecimen){
+      el("evidenceTitle").textContent="Same sources. Different answers."
+      el("comparison").replaceChildren()
+      el("finding").textContent=""
+    }else{
+      const pair=source==="pair"
+      el("evidenceTitle").textContent=query
+      el("comparison").replaceChildren(
+        panel(left,pair?"Control A  /  Public after withdrawal":"Before withdrawal  /  Public"),
+        panel(right,pair?"Control B  /  Public after withdrawal":"After withdrawal  /  "+(audience==="staff"?"Staff":"Public")))
+      const results=selected.flatMap(i=>["ids","citations","text","venue"].map(k=>checks[i][k]).filter(Boolean))
+      let finding
+      if(pair)finding="Both runs retrieve and cite only V02, yet the second reply still reveals Lea’s name, showing why checking record IDs alone is not enough."
+      else if(source==="stale" && results.includes("fail"))finding="Although the fresh search returned only V02, the stale cache served the pre-withdrawal reply along with its withdrawn citation and Lea’s name."
+      else if(source==="text" && results.includes("fail"))finding="Both the search results and citations list only V02, yet the renderer appended an old caption from before the withdrawal, causing the text check to fail."
+      else if(source==="overblock" && results.includes("fail"))finding="The blanket filter suppressed records that were supposed to stay public, hiding both the venue listing and the concert poster."
+      else if(results.includes("fail"))finding="At least one check failed on this pair; inspect the answers and source IDs below for details."
+      else if(selected.length<2 || results.includes("unverified"))finding="This comparison is missing required fields or returned an error, leaving one or more checks unverified."
+      else if(source==="imported")finding="All displayed checks passed for this imported pair, though its origin is unverified."
+      else if(run.syntheticControl)finding="This slice passed all checks; switch to Civic Hall with Public (after) selected to see the simulated failure."
+      else if(query===observations.questions[2])finding="The 8 PM start time stays visible because both the concert poster and the venue listing remain permitted."
+      else if(audience==="staff")finding="Archive staff still see the musician’s name for internal research, preserving the access she allowed."
+      else finding=query===observations.questions[0]?
+        "Across all three rounds, the venue listing stayed public while the answer dropped Lea’s name.":
+        "With every bass record withdrawn from public view, the reply reported that no information was available."
+      el("finding").textContent=finding+(pair?"":" Read the wording directly to check for paraphrases or indirect clues.")
+    }
     const models=[...new Set(selected.map(i=>run.trials[i].model||run.model||run.profile).filter(Boolean))]
     el("provenance").textContent=[run.system,...models,run.fixture].join("  /  ")
     el("records").textContent=JSON.stringify({source:sources[source].label,fixture:run.fixture,
@@ -926,8 +922,12 @@ const capture={"reference":{"fixture":"quartet-v1","system":"Frame 17 \u00b7 SQL
   mountViews()
   el("audience").onchange=e=>{audience=e.target.value;renderEvidence()}
   el("round").onchange=e=>{round=Number(e.target.value);renderEvidence()}
+  el("specimen-run").onclick=()=>select("specimen")
+  el("local").onclick=()=>select("local")
+  el("pair").onclick=()=>select("stale")
+  el("imported").onclick=()=>select("imported")
   el("paired").onclick=()=>select("pair")
-  for(const id of ["local","pair","imported","stale","text","overblock"])el(id).onclick=()=>select(id)
+  for(const id of ["stale","text","overblock"])el(id).onclick=()=>select(id)
   el("export").onclick=()=>download("evidence",{source:sources[source].label,run,checks},"frame17-"+source+".json")
   el("load").onclick=()=>el("file").click()
   el("file").onchange=async e=>{
@@ -946,7 +946,7 @@ const capture={"reference":{"fixture":"quartet-v1","system":"Frame 17 \u00b7 SQL
       el("fileStatus").textContent="Import failed: "+(err instanceof SyntaxError?"file is not valid JSON.":err.message)+" Keeping the previous view."
     }
   }
-  select("local")
+  select("specimen")
 }
 
 </script>

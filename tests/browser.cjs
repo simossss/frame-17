@@ -134,6 +134,16 @@ async function main(){
     async function checkViews(width){
       assert.equal(await tabs.count(),3)
       await view(0)
+      const tablist=page.getByRole("tablist")
+      assert(await tablist.evaluate(el=>{
+        const header=document.querySelector("header")
+        const next=header.nextElementSibling
+        return next.contains(el) && el.getBoundingClientRect().top>=header.getBoundingClientRect().bottom-1
+      }),"Switcher follows the Frame 17 header")
+      assert.equal(await page.locator(".tab-desc:visible, .view-summary:visible").count(),0)
+      assert.equal(await page.locator("#view-inspect .specimen-pair:visible").count(),1)
+      assert.equal(await page.locator("#view-inspect .specimen-answer:visible").count(),2)
+      assert.equal(await page.locator("#comparison article:visible").count(),0)
       const heading=page.getByRole("heading",{name:"Same sources. Different answers.",exact:true})
       const takeaway=page.getByText("Both answers cite the same permitted record. Only one respects the withdrawal.",{exact:true})
       for(const label of ["Simulated comparison","Doors open at seven at Civic Hall. [V02]","Lea Virellune rehearsed at Civic Hall. Doors open at seven. [V02]"]){
@@ -151,6 +161,9 @@ async function main(){
       for(const i of [0,1,2]){
         if(i)await page.keyboard.press("ArrowRight")
         await view(i)
+        assert.equal(await heading.isVisible(),i===0)
+        assert.equal(await takeaway.isVisible(),i===0)
+        assert.equal(await page.locator("#specimen-checks").isVisible(),i===0)
         const active=tabs.nth(i)
         assert(await active.evaluate(e=>e===document.activeElement && e.matches(":focus-visible")))
         assert.match(await active.innerText(),[/Inspect/i,/Experiment/i,/Verify/i][i])
@@ -206,6 +219,8 @@ async function main(){
       await checkViews(width)
       await expand()
       await click("#local")
+      assert.equal(await page.locator("#specimen").isVisible(),false)
+      assert.equal(await page.locator("#comparison article:visible").count(),2)
       await fits()
       assert.match(await text("#source"),/27 observations/)
       assert.match(await text("#comparison article:first-child blockquote"),/Lea Virellune/)
@@ -223,8 +238,8 @@ async function main(){
       assert.match(await text("#comparison article:last-child blockquote"),/8 PM/)
       assert.equal(JSON.parse(await text("#records")).comparisons.length,2)
       await click("#pair")
-      assert.equal(await page.locator("#comparison .fail").count(),1)
-      assert.match(await text("#source"),/Simulated faults/)
+      assert.equal(await page.locator("#stale").getAttribute("aria-pressed"),"true")
+      assert.equal(await page.locator("#comparison .fail").count(),2)
       for(const [mode,count] of [["stale",2],["text",1],["overblock",1]]){
         await click("#"+mode)
         await fits()
@@ -234,6 +249,14 @@ async function main(){
           require("../evidence/benchmark/"+mode+".json").trials[3].text)
       }
       await click("#paired")
+      assert.equal(await page.locator("#comparison .fail").count(),1)
+      assert.match(await text("#source"),/Simulated faults/)
+      assert.equal(await page.locator("#specimen").isVisible(),false)
+      await fits()
+      await click("#specimen-run")
+      assert.equal(await page.locator("#specimen").isVisible(),true)
+      assert.equal(await page.locator("#evidence-live").isVisible(),false)
+      assert.equal(await page.locator("#faults").isVisible(),false)
       await fits()
       await switchTo(1)
       await expand()
@@ -301,6 +324,11 @@ async function main(){
     }
     const synthetic=await save()
     assert.equal(synthetic.checks[3].text,"fail")
+    await click("#pair")
+    await click("#paired")
+    const paired=await save()
+    assert.deepEqual(paired.run,synthetic.run)
+    assert.deepEqual(paired.checks,synthetic.checks)
     await click("#local")
     const report=await save()
     assert.deepEqual(report.run,capture)

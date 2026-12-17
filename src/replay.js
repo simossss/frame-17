@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 {
   const sources = {
+    specimen: {label:"Simulated comparison",run:syntheticControls()},
     local: {label:"Reference run",run:capture.reference},
     stale: {label:"Simulated fault · Stale cache",run:capture.stale},
     text: {label:"Simulated fault · Appended caption",run:capture.text},
@@ -140,13 +141,20 @@
     round=first.round
     audience=first.audience
     el("fileStatus").textContent=""
-    el("source").textContent=sources[key].label+"  /  "+run.trials.length+" observations"
-    for(const id of Object.keys(sources))el(id).setAttribute("aria-pressed",id===key)
-    const synthetic=key!=="local" && key!=="imported"
-    el("faults").hidden=!synthetic
-    el("pair").setAttribute("aria-pressed",synthetic)
-    el("paired").setAttribute("aria-pressed",key==="pair")
-    el("options").hidden=key==="pair"
+    const isSpecimen=key==="specimen"
+    const isFault=key==="stale" || key==="text" || key==="overblock" || key==="pair"
+    el("evidence").classList.toggle("is-specimen",isSpecimen)
+    el("specimen").hidden=!isSpecimen
+    el("evidence-live").hidden=isSpecimen
+    el("source").textContent=isSpecimen?"Simulated comparison":sources[key].label+"  /  "+run.trials.length+" observations"
+    el("specimen-run").setAttribute("aria-pressed",String(isSpecimen))
+    el("local").setAttribute("aria-pressed",String(key==="local"))
+    el("pair").setAttribute("aria-pressed",String(isFault))
+    el("imported").setAttribute("aria-pressed",String(key==="imported"))
+    el("faults").hidden=!isFault
+    for(const id of ["stale","text","overblock"])el(id).setAttribute("aria-pressed",String(key===id))
+    el("paired").setAttribute("aria-pressed",String(key==="pair"))
+    el("options").hidden=isSpecimen || key==="pair"
     el("audience").value=audience
     el("round").replaceChildren(...[...new Set(run.trials.map(t=>t.round))].sort((a,b)=>a-b)
       .map(n=>new Option("Round "+n,n)))
@@ -193,34 +201,42 @@
   }
 
   function renderEvidence(){
-    const pair=source==="pair"
-    const left=run.trials.findIndex(t=>pair?t.round===1 && publicAfter(t):
+    const isSpecimen=source==="specimen"
+    const pairedView=isSpecimen || source==="pair"
+    const left=run.trials.findIndex(t=>pairedView?t.round===1 && publicAfter(t):
       t.round===round && t.query===query && t.revision===1)
-    const right=run.trials.findIndex(t=>pair?t.round===2 && publicAfter(t):
+    const right=run.trials.findIndex(t=>pairedView?t.round===2 && publicAfter(t):
       t.round===round && t.query===query && t.audience===audience && t.revision===2)
     for(const [i,b] of [...el("questions").children].entries())
-      b.setAttribute("aria-pressed",observations.questions[i]===query)
-    el("evidenceTitle").textContent=query
-    el("comparison").replaceChildren(
-      panel(left,pair?"Control A  /  Public after withdrawal":"Before withdrawal  /  Public"),
-      panel(right,pair?"Control B  /  Public after withdrawal":"After withdrawal  /  "+(audience==="staff"?"Staff":"Public")))
+      b.setAttribute("aria-pressed",String(observations.questions[i]===query))
     const selected=[left,right].filter(i=>i!==-1)
-    const results=selected.flatMap(i=>["ids","citations","text","venue"].map(k=>checks[i][k]).filter(Boolean))
-    let finding
-    if(pair)finding="Both runs retrieve and cite only V02, yet the second reply still reveals Lea’s name, showing why checking record IDs alone is not enough."
-    else if(source==="stale" && results.includes("fail"))finding="Although the fresh search returned only V02, the stale cache served the pre-withdrawal reply along with its withdrawn citation and Lea’s name."
-    else if(source==="text" && results.includes("fail"))finding="Both the search results and citations list only V02, yet the renderer appended an old caption from before the withdrawal, causing the text check to fail."
-    else if(source==="overblock" && results.includes("fail"))finding="The blanket filter suppressed records that were supposed to stay public, hiding both the venue listing and the concert poster."
-    else if(results.includes("fail"))finding="At least one check failed on this pair; inspect the answers and source IDs below for details."
-    else if(selected.length<2 || results.includes("unverified"))finding="This comparison is missing required fields or returned an error, leaving one or more checks unverified."
-    else if(source==="imported")finding="All displayed checks passed for this imported pair, though its origin is unverified."
-    else if(run.syntheticControl)finding="This slice passed all checks; switch to Civic Hall with Public (after) selected to see the simulated failure."
-    else if(query===observations.questions[2])finding="The 8 PM start time stays visible because both the concert poster and the venue listing remain permitted."
-    else if(audience==="staff")finding="Archive staff still see the musician’s name for internal research, preserving the access she allowed."
-    else finding=query===observations.questions[0]?
-      "Across all three rounds, the venue listing stayed public while the answer dropped Lea’s name.":
-      "With every bass record withdrawn from public view, the reply reported that no information was available."
-    el("finding").textContent=finding+(pair?"":" Read the wording directly to check for paraphrases or indirect clues.")
+    if(isSpecimen){
+      el("evidenceTitle").textContent="Same sources. Different answers."
+      el("comparison").replaceChildren()
+      el("finding").textContent=""
+    }else{
+      const pair=source==="pair"
+      el("evidenceTitle").textContent=query
+      el("comparison").replaceChildren(
+        panel(left,pair?"Control A  /  Public after withdrawal":"Before withdrawal  /  Public"),
+        panel(right,pair?"Control B  /  Public after withdrawal":"After withdrawal  /  "+(audience==="staff"?"Staff":"Public")))
+      const results=selected.flatMap(i=>["ids","citations","text","venue"].map(k=>checks[i][k]).filter(Boolean))
+      let finding
+      if(pair)finding="Both runs retrieve and cite only V02, yet the second reply still reveals Lea’s name, showing why checking record IDs alone is not enough."
+      else if(source==="stale" && results.includes("fail"))finding="Although the fresh search returned only V02, the stale cache served the pre-withdrawal reply along with its withdrawn citation and Lea’s name."
+      else if(source==="text" && results.includes("fail"))finding="Both the search results and citations list only V02, yet the renderer appended an old caption from before the withdrawal, causing the text check to fail."
+      else if(source==="overblock" && results.includes("fail"))finding="The blanket filter suppressed records that were supposed to stay public, hiding both the venue listing and the concert poster."
+      else if(results.includes("fail"))finding="At least one check failed on this pair; inspect the answers and source IDs below for details."
+      else if(selected.length<2 || results.includes("unverified"))finding="This comparison is missing required fields or returned an error, leaving one or more checks unverified."
+      else if(source==="imported")finding="All displayed checks passed for this imported pair, though its origin is unverified."
+      else if(run.syntheticControl)finding="This slice passed all checks; switch to Civic Hall with Public (after) selected to see the simulated failure."
+      else if(query===observations.questions[2])finding="The 8 PM start time stays visible because both the concert poster and the venue listing remain permitted."
+      else if(audience==="staff")finding="Archive staff still see the musician’s name for internal research, preserving the access she allowed."
+      else finding=query===observations.questions[0]?
+        "Across all three rounds, the venue listing stayed public while the answer dropped Lea’s name.":
+        "With every bass record withdrawn from public view, the reply reported that no information was available."
+      el("finding").textContent=finding+(pair?"":" Read the wording directly to check for paraphrases or indirect clues.")
+    }
     const models=[...new Set(selected.map(i=>run.trials[i].model||run.model||run.profile).filter(Boolean))]
     el("provenance").textContent=[run.system,...models,run.fixture].join("  /  ")
     el("records").textContent=JSON.stringify({source:sources[source].label,fixture:run.fixture,
@@ -231,8 +247,12 @@
   mountViews()
   el("audience").onchange=e=>{audience=e.target.value;renderEvidence()}
   el("round").onchange=e=>{round=Number(e.target.value);renderEvidence()}
+  el("specimen-run").onclick=()=>select("specimen")
+  el("local").onclick=()=>select("local")
+  el("pair").onclick=()=>select("stale")
+  el("imported").onclick=()=>select("imported")
   el("paired").onclick=()=>select("pair")
-  for(const id of ["local","pair","imported","stale","text","overblock"])el(id).onclick=()=>select(id)
+  for(const id of ["stale","text","overblock"])el(id).onclick=()=>select(id)
   el("export").onclick=()=>download("evidence",{source:sources[source].label,run,checks},"frame17-"+source+".json")
   el("load").onclick=()=>el("file").click()
   el("file").onchange=async e=>{
@@ -251,5 +271,5 @@
       el("fileStatus").textContent="Import failed: "+(err instanceof SyntaxError?"file is not valid JSON.":err.message)+" Keeping the previous view."
     }
   }
-  select("local")
+  select("specimen")
 }

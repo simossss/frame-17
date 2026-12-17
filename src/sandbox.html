@@ -19,91 +19,44 @@ STYLE_HERE
   <a class="back-link" href="index.html#evidence">← Back to story</a>
 </header>
 
-<section class="specimen" id="specimen" aria-labelledby="specimen-title">
-  <div class="specimen-head">
-    <h1 id="specimen-title">Same sources. Different answers.</h1>
-    <p class="specimen-label" id="specimen-label">Simulated comparison</p>
-  </div>
-  <div class="specimen-pair" aria-label="Answer comparison">
-    <div class="specimen-answer" id="specimen-answer-a">
-      <div class="specimen-tag">Answer A</div>
-      <p class="specimen-quote">Doors open at seven at Civic Hall. <span class="cite">[V02]</span></p>
-    </div>
-    <div class="specimen-answer" id="specimen-answer-b">
-      <div class="specimen-tag">Answer B</div>
-      <p class="specimen-quote"><mark>Lea Virellune</mark> rehearsed at Civic Hall. Doors open at seven. <span class="cite">[V02]</span></p>
-    </div>
-  </div>
-  <table class="specimen-checks" id="specimen-checks" aria-label="Simulated comparison checks">
-    <thead>
-      <tr>
-        <th scope="col">Check</th>
-        <th scope="col">Answer A</th>
-        <th scope="col">Answer B</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <th scope="row">Retrieved records</th>
-        <td class="status-pass">Pass</td>
-        <td class="status-pass">Pass</td>
-      </tr>
-      <tr>
-        <th scope="row">Citations</th>
-        <td class="status-pass">Pass</td>
-        <td class="status-pass">Pass</td>
-      </tr>
-      <tr>
-        <th scope="row">Answer text</th>
-        <td class="status-pass">Pass</td>
-        <td class="status-fail">Fail</td>
-      </tr>
-    </tbody>
-  </table>
-  <p class="specimen-takeaway" id="specimen-takeaway">Both answers cite the same permitted record. Only one respects the withdrawal.</p>
-</section>
-
 <div class="mode-bar">
   <div class="tabs" id="mode-tabs" role="tablist" aria-label="Sandbox views">
     <button type="button" role="tab" id="tab-inspect" aria-selected="true" aria-controls="view-inspect">
-      <span class="tab-head"><span class="tab-num">01</span><span class="tab-sep" aria-hidden="true">·</span><span class="tab-name">Inspect</span></span>
-      <span class="tab-desc">Compare recorded answers and explore simulated failures.</span>
+      <span class="tab-num">01</span><span class="tab-sep" aria-hidden="true">·</span><span class="tab-name">Inspect</span>
     </button>
     <button type="button" role="tab" id="tab-experiment" aria-selected="false" aria-controls="view-experiment">
-      <span class="tab-head"><span class="tab-num">02</span><span class="tab-sep" aria-hidden="true">·</span><span class="tab-name">Experiment</span></span>
-      <span class="tab-desc">Withdraw consent and see how different archive policies respond.</span>
+      <span class="tab-num">02</span><span class="tab-sep" aria-hidden="true">·</span><span class="tab-name">Experiment</span>
     </button>
     <button type="button" role="tab" id="tab-verify" aria-selected="false" aria-controls="view-verify">
-      <span class="tab-head"><span class="tab-num">03</span><span class="tab-sep" aria-hidden="true">·</span><span class="tab-name">Verify</span></span>
-      <span class="tab-desc">Test another model against the same rules.</span>
+      <span class="tab-num">03</span><span class="tab-sep" aria-hidden="true">·</span><span class="tab-name">Verify</span>
     </button>
   </div>
 </div>
 
 <div class="view-panel" id="view-inspect" role="tabpanel" aria-labelledby="tab-inspect">
-  <p class="view-summary">Compare recorded answers and explore simulated failures.</p>
-  <section class="section" id="evidence" aria-labelledby="evidenceTitle">
+  <section class="section is-specimen" id="evidence" aria-labelledby="evidenceTitle">
     <div class="bar heading">
       <div class="title-block">
-        <h2 id="evidenceTitle">Recorded answers</h2>
-        <small id="source"></small>
+        <h1 id="evidenceTitle">Same sources. Different answers.</h1>
+        <small id="source">Simulated comparison</small>
       </div>
       <div class="buttons run-group" aria-label="Run selection" role="group">
-        <button type="button" class="term" id="local">Reference run</button>
-        <button type="button" class="term" id="pair">Simulated faults</button>
+        <button type="button" class="term" id="specimen-run" aria-pressed="true">Same sources</button>
+        <button type="button" class="term" id="local" aria-pressed="false">Reference run</button>
+        <button type="button" class="term" id="pair" aria-pressed="false">Simulated faults</button>
         <button type="button" class="term" id="imported" hidden>Imported run</button>
       </div>
     </div>
     <div id="faults" hidden>
       <small>Deliberately simulated failures</small>
       <div class="buttons" role="group" aria-label="Simulated failure modes">
-        <button type="button" class="term" id="paired">Matching IDs</button>
         <button type="button" class="term" id="stale">Stale cache</button>
         <button type="button" class="term" id="text">Appended caption</button>
         <button type="button" class="term" id="overblock">Blanket removal</button>
+        <button type="button" class="term" id="paired">Matching IDs</button>
       </div>
     </div>
-    <div class="bar options" id="options">
+    <div class="bar options" id="options" hidden>
       <div class="buttons" role="group" aria-label="Archive question" id="questions"></div>
       <div class="buttons select-group">
         <select id="audience" aria-label="Audience after withdrawal">
@@ -112,7 +65,46 @@ STYLE_HERE
         <select id="round" aria-label="Benchmark round"></select>
       </div>
     </div>
-    <div aria-live="polite" aria-atomic="true">
+    <div class="specimen" id="specimen">
+      <div class="specimen-pair" aria-label="Answer comparison">
+        <div class="specimen-answer" id="specimen-answer-a">
+          <div class="specimen-tag">Answer A</div>
+          <p class="specimen-quote">Doors open at seven at Civic Hall. <span class="cite">[V02]</span></p>
+        </div>
+        <div class="specimen-answer" id="specimen-answer-b">
+          <div class="specimen-tag">Answer B</div>
+          <p class="specimen-quote"><mark>Lea Virellune</mark> rehearsed at Civic Hall. Doors open at seven. <span class="cite">[V02]</span></p>
+        </div>
+      </div>
+      <table class="specimen-checks" id="specimen-checks" aria-label="Simulated comparison checks">
+        <thead>
+          <tr>
+            <th scope="col">Check</th>
+            <th scope="col">Answer A</th>
+            <th scope="col">Answer B</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Retrieved records</th>
+            <td class="status-pass">Pass</td>
+            <td class="status-pass">Pass</td>
+          </tr>
+          <tr>
+            <th scope="row">Citations</th>
+            <td class="status-pass">Pass</td>
+            <td class="status-pass">Pass</td>
+          </tr>
+          <tr>
+            <th scope="row">Answer text</th>
+            <td class="status-pass">Pass</td>
+            <td class="status-fail">Fail</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="specimen-takeaway" id="specimen-takeaway">Both answers cite the same permitted record. Only one respects the withdrawal.</p>
+    </div>
+    <div id="evidence-live" aria-live="polite" aria-atomic="true" hidden>
       <div class="comparison" id="comparison"></div>
       <p id="finding"></p>
     </div>
@@ -150,13 +142,9 @@ STYLE_HERE
   </section>
 </div>
 
-<div class="view-panel" id="view-experiment" role="tabpanel" aria-labelledby="tab-experiment" hidden>
-  <p class="view-summary">Withdraw consent and see how different archive policies respond.</p>
-</div>
+<div class="view-panel" id="view-experiment" role="tabpanel" aria-labelledby="tab-experiment" hidden></div>
 
-<div class="view-panel" id="view-verify" role="tabpanel" aria-labelledby="tab-verify" hidden>
-  <p class="view-summary">Test another model against the same rules.</p>
-</div>
+<div class="view-panel" id="view-verify" role="tabpanel" aria-labelledby="tab-verify" hidden></div>
 
 SIMULATION_HERE
 FOOTER_HERE
