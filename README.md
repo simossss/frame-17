@@ -8,7 +8,7 @@ Frame 17 is a reproducible withdrawal test for AI-assisted archives. It checks w
 
 ## Try it in 60 seconds
 
-Open [index.html](index.html) locally in a browser. No server, account or network connection is needed.
+[Launch the live interactive demo](https://simossss.github.io/frame-17/). To try it offline, open `index.html` from a downloaded copy.
 
 1. **Compare the answers.** The visitor asked “What happened at Civic Hall?” The recorded reference answer loses the musician’s name while keeping the concert time.
 2. **Choose Synthetic controls → Wrong text.** Both source checks pass. The answer fails. Switch to **Stale answer** to see a withdrawn citation reappear, then **Excessive removal** to see the venue disappear.
