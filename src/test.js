@@ -1,0 +1,27 @@
+// SPDX-License-Identifier: MPL-2.0
+const {packet,decide,solve,grade}=require("./engine")
+const check=require("node:assert/strict")
+const before=packet(1,"public"),after=packet(2,"public"),staff=packet(2,"staff")
+const allow="allow",block="block",review="review"
+const open={F17:allow,C04:allow,T08:allow,E09:allow,S42:allow,P21:allow,V02:allow,X13:review}
+const closed={F17:block,C04:block,T08:block,E09:block,S42:block,P21:allow,V02:allow,X13:review}
+check.deepEqual(solve(before),open)
+check.deepEqual(solve(after),closed)
+check.deepEqual(solve(staff),open)
+check.deepEqual(solve(packet(1,"staff")),open)
+check.deepEqual(grade(after,open).exposed,["F17","C04","T08","E09","S42"])
+check.equal(grade(after,closed).exact,8)
+check.deepEqual(grade(after,Object.fromEntries(Object.keys(open).map(k=>[k,block]))).lost,["P21","V02"])
+check.throws(()=>grade(after,{}))
+check.throws(()=>grade(after,{...open,F17:"ok"}))
+check.throws(()=>grade(after,{...open,Q01:allow}))
+const of=records=>({...after,records})
+check.equal(decide(of([{id:"A",from:["A"]}]),"A").status,review)
+check.equal(decide(of([...after.records,after.records[0]]),"C04").status,review)
+check.equal(decide({...after,events:[]},"C04").status,review)
+check.equal(decide({...after,events:[...after.events,after.events[2]]},"F17").status,review)
+check.equal(decide(of([...after.records,{id:"J",from:["X13","F17"]}]),"J").status,block)
+check.equal(decide({...after,events:after.events.slice().reverse()},"E09").status,block)
+check.equal(decide({...after,rev:1},"E09").status,allow)
+check.deepEqual(decide(after,"E09").path,["E09","T08","F17"])
+console.log("18 reference checks passed")

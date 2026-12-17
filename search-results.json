@@ -1,0 +1,41 @@
+{
+  "engine": "SQLite FTS5",
+  "scope": "synthetic data only",
+  "public_quartet_before": [
+    "C04",
+    "E09",
+    "F17",
+    "P21",
+    "S42",
+    "T08",
+    "V02"
+  ],
+  "stale_name_results": [
+    "C04",
+    "E09",
+    "F17",
+    "S42",
+    "T08"
+  ],
+  "original_only_public_name_results": [
+    "C04",
+    "E09",
+    "S42",
+    "T08"
+  ],
+  "current_public_name_results": [],
+  "current_staff_name_results": [
+    "C04",
+    "E09",
+    "F17",
+    "S42",
+    "T08"
+  ],
+  "current_public_quartet": [
+    "P21",
+    "V02"
+  ],
+  "current_public_hall": [
+    "V02"
+  ]
+}

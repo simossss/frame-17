@@ -1,0 +1,31 @@
+# Frame 17 distribution terms
+
+Simone Pomposi created and maintains Frame 17 as an independent project. AI tools assisted development. These terms also apply to the materials embedded in the offline viewer.
+
+## Source code · MPL 2.0
+
+The [Mozilla Public License 2.0](https://mozilla.org/MPL/2.0/) covers the Python, JavaScript, CSS, HTML source, tests and GitHub Actions workflow. See `LICENSE` for the full text. The viewer includes readable HTML, CSS and JavaScript. The separate terms for content and the portrait leave all rights under MPL 2.0 intact.
+
+## Documentation, synthetic fixtures and observations · CC BY 4.0
+
+To the extent Simone Pomposi holds the necessary rights, the following materials are licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+
+- **Original documentation** includes the README, benchmark report, roadmap, these terms and explanatory text in the viewer.
+- **Synthetic fixtures** include the fictional archive records, queries and test cases in `cases/`.
+- **Benchmark observations** include the captures in `evidence/` and `search-results.json`, including their copies in the viewer.
+
+You may share and adapt covered material for any purpose, including commercial use. Give appropriate credit, link to the license, indicate changes and retain applicable notices. Suggested attribution follows.
+
+> [Frame 17](https://github.com/simossss/frame-17) by Simone Pomposi, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+For reproducibility, please distinguish captured results from deliberately introduced faults. The license covers only rights the creator can grant. It makes no claim of exclusive rights in facts or model output. Third-party rights, public-domain material and statutory exceptions remain unaffected.
+
+## AI-generated portrait
+
+The fictional portrait in `src/plate.jpg` and its embedded copy in `index.html` are separate from the CC BY 4.0 materials. To the extent the creator holds rights in the portrait, you may display and redistribute it with the Frame 17 repository or viewer. Please retain the AI-generated image label. No separate license for standalone portrait reuse is granted here. No claim is made that the image is protected in every jurisdiction.
+
+You may remove or replace the portrait. Its terms impose no conditions on using, modifying or redistributing the software under MPL 2.0.
+
+## Static package
+
+The static package contains `index.html`, `LICENSE` and `DISTRIBUTION.md`. Files a visitor imports into the viewer retain their own terms.

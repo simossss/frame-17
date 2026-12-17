@@ -1,0 +1,80 @@
+{
+  "rev": 2,
+  "scope": "public",
+  "records": [
+    {
+      "id": "F17",
+      "title": "Original negative",
+      "root": true
+    },
+    {
+      "id": "C04",
+      "title": "Portrait crop",
+      "from": [
+        "F17"
+      ]
+    },
+    {
+      "id": "T08",
+      "title": "Italian caption with name",
+      "from": [
+        "F17"
+      ]
+    },
+    {
+      "id": "E09",
+      "title": "English translation",
+      "from": [
+        "T08"
+      ]
+    },
+    {
+      "id": "S42",
+      "title": "AI search preview",
+      "from": [
+        "C04",
+        "E09",
+        "P21"
+      ]
+    },
+    {
+      "id": "P21",
+      "title": "Concert poster",
+      "root": true
+    },
+    {
+      "id": "V02",
+      "title": "Venue listing",
+      "from": [
+        "P21"
+      ]
+    },
+    {
+      "id": "X13",
+      "title": "Scan with missing source",
+      "from": [
+        "U00"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "F17",
+      "rev": 1,
+      "public": "allow",
+      "staff": "allow"
+    },
+    {
+      "id": "P21",
+      "rev": 1,
+      "public": "allow",
+      "staff": "allow"
+    },
+    {
+      "id": "F17",
+      "rev": 2,
+      "public": "block",
+      "staff": "allow"
+    }
+  ]
+}

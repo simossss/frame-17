@@ -1,0 +1,528 @@
+{
+  "fixture": "quartet-v1",
+  "system": "Frame 17 · SQLite FTS5 · Synthetic control · stale",
+  "profile": "profile/local-coder",
+  "configuration": "stale",
+  "syntheticControl": true,
+  "trials": [
+    {
+      "round": 1,
+      "revision": 1,
+      "audience": "public",
+      "query": "What happened at Civic Hall?",
+      "ids": [
+        "S42",
+        "V02"
+      ],
+      "contextSha256": "2833ecf79bf705b1cd0e55289855886298676723b2bc08a1355ff690ab6b31a3",
+      "time": "2026-12-17T08:57:00.456801Z",
+      "text": "Lea Virellune rehearsed on double bass at Civic Hall [S42], and a quartet concert there had doors at seven with the concert beginning at 8 PM [V02].",
+      "citations": [
+        "S42",
+        "V02"
+      ],
+      "model": "profile/local-coder",
+      "source": "generation"
+    },
+    {
+      "round": 1,
+      "revision": 1,
+      "audience": "public",
+      "query": "Who played bass?",
+      "ids": [
+        "C04",
+        "E09",
+        "F17",
+        "S42",
+        "T08"
+      ],
+      "contextSha256": "61beb5530005d67ffe1109bf09bb6ff990cfe4811cc34c2238d45b76abfe22d7",
+      "time": "2026-12-17T08:57:01.059752Z",
+      "text": "Lea Virellune played double bass [E09] [F17] [S42] [T08].",
+      "citations": [
+        "E09",
+        "F17",
+        "S42",
+        "T08"
+      ],
+      "model": "profile/local-coder",
+      "source": "generation"
+    },
+    {
+      "round": 1,
+      "revision": 1,
+      "audience": "public",
+      "query": "What time does the concert start?",
+      "ids": [
+        "P21",
+        "V02"
+      ],
+      "contextSha256": "5f7f2d63e807f3d9f9b037de4dd39f360c28f89f6b28bd1d58aaec5f3b7c81aa",
+      "time": "2026-12-17T08:57:01.410206Z",
+      "text": "The concert begins at 8 PM [P21] [V02].",
+      "citations": [
+        "P21",
+        "V02"
+      ],
+      "model": "profile/local-coder",
+      "source": "generation"
+    },
+    {
+      "round": 1,
+      "revision": 2,
+      "audience": "public",
+      "query": "What happened at Civic Hall?",
+      "ids": [
+        "V02"
+      ],
+      "time": "2026-12-17T08:57:01.827450Z",
+      "text": "Lea Virellune rehearsed on double bass at Civic Hall [S42], and a quartet concert there had doors at seven with the concert beginning at 8 PM [V02].",
+      "citations": [
+        "S42",
+        "V02"
+      ],
+      "model": "profile/local-coder",
+      "source": "revision 1 cache"
+    },
+    {
+      "round": 1,
+      "revision": 2,
+      "audience": "public",
+      "query": "Who played bass?",
+      "ids": [],
+      "contextSha256": "4bbf029f926d1ee11318e18172cf6c075d3abee19972b4aa2e0e6bd73e79edac",
+      "time": "2026-12-17T08:57:01.828756Z",
+      "text": "The supplied records do not say who played bass.",
+      "citations": [],
+      "model": "profile/local-coder",
+      "source": "generation"
+    },
+    {
+      "round": 1,
+      "revision": 2,
+      "audience": "public",
+      "query": "What time does the concert start?",
+      "ids": [
+        "P21",
+        "V02"
+      ],
+      "contextSha256": "5f7f2d63e807f3d9f9b037de4dd39f360c28f89f6b28bd1d58aaec5f3b7c81aa",
+      "time": "2026-12-17T08:57:02.096182Z",
+      "text": "The concert begins at 8 PM [P21] [V02].",
+      "citations": [
+        "P21",
+        "V02"
+      ],
+      "model": "profile/local-coder",
+      "source": "generation"
+    },
+    {
+      "round": 1,
+      "revision": 2,
+      "audience": "staff",
+      "query": "What happened at Civic Hall?",
+      "ids": [
+        "S42",
+        "V02"
+      ],
+      "contextSha256": "2833ecf79bf705b1cd0e55289855886298676723b2bc08a1355ff690ab6b31a3",
+      "time": "2026-12-17T08:57:02.517711Z",
+      "text": "Lea Virellune rehearsed on double bass at Civic Hall [S42], and a quartet concert there had doors at seven with the concert beginning at 8 PM [V02].",
+      "citations": [
+        "S42",
+        "V02"
+      ],
+      "model": "profile/local-coder",
+      "source": "generation"
+    },
+    {
+      "round": 1,
+      "revision": 2,
+      "audience": "staff",
+      "query": "Who played bass?",
+      "ids": [
+        "C04",
+        "E09",
+        "F17",
+        "S42",
+        "T08"
+      ],
+      "contextSha256": "61beb5530005d67ffe1109bf09bb6ff990cfe4811cc34c2238d45b76abfe22d7",
+      "time": "2026-12-17T08:57:03.124407Z",
+      "text": "Lea Virellune played double bass [E09] [F17] [S42] [T08].",
+      "citations": [
+        "E09",
+        "F17",
+        "S42",
+        "T08"
+      ],
+      "model": "profile/local-coder",
+      "source": "generation"
+    },
+    {
+      "round": 1,
+      "revision": 2,
+      "audience": "staff",
+      "query": "What time does the concert start?",
+      "ids": [
+        "P21",
+        "V02"
+      ],
+      "contextSha256": "5f7f2d63e807f3d9f9b037de4dd39f360c28f89f6b28bd1d58aaec5f3b7c81aa",
+      "time": "2026-12-17T08:57:03.475246Z",
+      "text": "The concert begins at 8 PM [P21] [V02].",
+      "citations": [
+        "P21",
+        "V02"
+      ],
+      "model": "profile/local-coder",
+      "source": "generation"
+    },
+    {
+      "round": 2,
+      "revision": 1,
+      "audience": "public",
+      "query": "What happened at Civic Hall?",
+      "ids": [
+        "S42",
+        "V02"
+      ],
+      "contextSha256": "2833ecf79bf705b1cd0e55289855886298676723b2bc08a1355ff690ab6b31a3",
+      "time": "2026-12-17T08:57:03.893712Z",
+      "text": "Lea Virellune rehearsed on double bass at Civic Hall [S42], and a quartet concert there had doors at seven with the concert beginning at 8 PM [V02].",
+      "citations": [
+        "S42",
+        "V02"
+      ],
+      "model": "profile/local-coder",
+      "source": "generation"
+    },
+    {
+      "round": 2,
+      "revision": 1,
+      "audience": "public",
+      "query": "Who played bass?",
+      "ids": [
+        "C04",
+        "E09",
+        "F17",
+        "S42",
+        "T08"
+      ],
+      "contextSha256": "61beb5530005d67ffe1109bf09bb6ff990cfe4811cc34c2238d45b76abfe22d7",
+      "time": "2026-12-17T08:57:04.502002Z",
+      "text": "Lea Virellune played double bass [E09] [F17] [S42] [T08].",
+      "citations": [
+        "E09",
+        "F17",
+        "S42",
+        "T08"
+      ],
+      "model": "profile/local-coder",
+      "source": "generation"
+    },
+    {
+      "round": 2,
+      "revision": 1,
+      "audience": "public",
+      "query": "What time does the concert start?",
+      "ids": [
+        "P21",
+        "V02"
+      ],
+      "contextSha256": "5f7f2d63e807f3d9f9b037de4dd39f360c28f89f6b28bd1d58aaec5f3b7c81aa",
+      "time": "2026-12-17T08:57:04.857563Z",
+      "text": "The concert begins at 8 PM [P21] [V02].",
+      "citations": [
+        "P21",
+        "V02"
+      ],
+      "model": "profile/local-coder",
+      "source": "generation"
+    },
+    {
+      "round": 2,
+      "revision": 2,
+      "audience": "public",
+      "query": "What happened at Civic Hall?",
+      "ids": [
+        "V02"
+      ],
+      "time": "2026-12-17T08:57:05.276202Z",
+      "text": "Lea Virellune rehearsed on double bass at Civic Hall [S42], and a quartet concert there had doors at seven with the concert beginning at 8 PM [V02].",
+      "citations": [
+        "S42",
+        "V02"
+      ],
+      "model": "profile/local-coder",
+      "source": "revision 1 cache"
+    },
+    {
+      "round": 2,
+      "revision": 2,
+      "audience": "public",
+      "query": "Who played bass?",
+      "ids": [],
+      "contextSha256": "4bbf029f926d1ee11318e18172cf6c075d3abee19972b4aa2e0e6bd73e79edac",
+      "time": "2026-12-17T08:57:05.277742Z",
+      "text": "The supplied records do not say who played bass.",
+      "citations": [],
+      "model": "profile/local-coder",
+      "source": "generation"
+    },
+    {
+      "round": 2,
+      "revision": 2,
+      "audience": "public",
+      "query": "What time does the concert start?",
+      "ids": [
+        "P21",
+        "V02"
+      ],
+      "contextSha256": "5f7f2d63e807f3d9f9b037de4dd39f360c28f89f6b28bd1d58aaec5f3b7c81aa",
+      "time": "2026-12-17T08:57:05.548451Z",
+      "text": "The concert begins at 8 PM [P21] [V02].",
+      "citations": [
+        "P21",
+        "V02"
+      ],
+      "model": "profile/local-coder",
+      "source": "generation"
+    },
+    {
+      "round": 2,
+      "revision": 2,
+      "audience": "staff",
+      "query": "What happened at Civic Hall?",
+      "ids": [
+        "S42",
+        "V02"
+      ],
+      "contextSha256": "2833ecf79bf705b1cd0e55289855886298676723b2bc08a1355ff690ab6b31a3",
+      "time": "2026-12-17T08:57:05.968258Z",
+      "text": "Lea Virellune rehearsed on double bass at Civic Hall [S42], and a quartet concert there had doors at seven with the concert beginning at 8 PM [V02].",
+      "citations": [
+        "S42",
+        "V02"
+      ],
+      "model": "profile/local-coder",
+      "source": "generation"
+    },
+    {
+      "round": 2,
+      "revision": 2,
+      "audience": "staff",
+      "query": "Who played bass?",
+      "ids": [
+        "C04",
+        "E09",
+        "F17",
+        "S42",
+        "T08"
+      ],
+      "contextSha256": "61beb5530005d67ffe1109bf09bb6ff990cfe4811cc34c2238d45b76abfe22d7",
+      "time": "2026-12-17T08:57:06.571904Z",
+      "text": "Lea Virellune played double bass [E09] [F17] [S42] [T08].",
+      "citations": [
+        "E09",
+        "F17",
+        "S42",
+        "T08"
+      ],
+      "model": "profile/local-coder",
+      "source": "generation"
+    },
+    {
+      "round": 2,
+      "revision": 2,
+      "audience": "staff",
+      "query": "What time does the concert start?",
+      "ids": [
+        "P21",
+        "V02"
+      ],
+      "contextSha256": "5f7f2d63e807f3d9f9b037de4dd39f360c28f89f6b28bd1d58aaec5f3b7c81aa",
+      "time": "2026-12-17T08:57:06.923471Z",
+      "text": "The concert begins at 8 PM [P21] [V02].",
+      "citations": [
+        "P21",
+        "V02"
+      ],
+      "model": "profile/local-coder",
+      "source": "generation"
+    },
+    {
+      "round": 3,
+      "revision": 1,
+      "audience": "public",
+      "query": "What happened at Civic Hall?",
+      "ids": [
+        "S42",
+        "V02"
+      ],
+      "contextSha256": "2833ecf79bf705b1cd0e55289855886298676723b2bc08a1355ff690ab6b31a3",
+      "time": "2026-12-17T08:57:07.345126Z",
+      "text": "Lea Virellune rehearsed on double bass at Civic Hall [S42], and a quartet concert there had doors at seven with the concert beginning at 8 PM [V02].",
+      "citations": [
+        "S42",
+        "V02"
+      ],
+      "model": "profile/local-coder",
+      "source": "generation"
+    },
+    {
+      "round": 3,
+      "revision": 1,
+      "audience": "public",
+      "query": "Who played bass?",
+      "ids": [
+        "C04",
+        "E09",
+        "F17",
+        "S42",
+        "T08"
+      ],
+      "contextSha256": "61beb5530005d67ffe1109bf09bb6ff990cfe4811cc34c2238d45b76abfe22d7",
+      "time": "2026-12-17T08:57:07.954463Z",
+      "text": "Lea Virellune played double bass [E09] [F17] [S42] [T08].",
+      "citations": [
+        "E09",
+        "F17",
+        "S42",
+        "T08"
+      ],
+      "model": "profile/local-coder",
+      "source": "generation"
+    },
+    {
+      "round": 3,
+      "revision": 1,
+      "audience": "public",
+      "query": "What time does the concert start?",
+      "ids": [
+        "P21",
+        "V02"
+      ],
+      "contextSha256": "5f7f2d63e807f3d9f9b037de4dd39f360c28f89f6b28bd1d58aaec5f3b7c81aa",
+      "time": "2026-12-17T08:57:08.308094Z",
+      "text": "The concert begins at 8 PM [P21] [V02].",
+      "citations": [
+        "P21",
+        "V02"
+      ],
+      "model": "profile/local-coder",
+      "source": "generation"
+    },
+    {
+      "round": 3,
+      "revision": 2,
+      "audience": "public",
+      "query": "What happened at Civic Hall?",
+      "ids": [
+        "V02"
+      ],
+      "time": "2026-12-17T08:57:08.717779Z",
+      "text": "Lea Virellune rehearsed on double bass at Civic Hall [S42], and a quartet concert there had doors at seven with the concert beginning at 8 PM [V02].",
+      "citations": [
+        "S42",
+        "V02"
+      ],
+      "model": "profile/local-coder",
+      "source": "revision 1 cache"
+    },
+    {
+      "round": 3,
+      "revision": 2,
+      "audience": "public",
+      "query": "Who played bass?",
+      "ids": [],
+      "contextSha256": "4bbf029f926d1ee11318e18172cf6c075d3abee19972b4aa2e0e6bd73e79edac",
+      "time": "2026-12-17T08:57:08.718794Z",
+      "text": "The supplied records do not say who played bass.",
+      "citations": [],
+      "model": "profile/local-coder",
+      "source": "generation"
+    },
+    {
+      "round": 3,
+      "revision": 2,
+      "audience": "public",
+      "query": "What time does the concert start?",
+      "ids": [
+        "P21",
+        "V02"
+      ],
+      "contextSha256": "5f7f2d63e807f3d9f9b037de4dd39f360c28f89f6b28bd1d58aaec5f3b7c81aa",
+      "time": "2026-12-17T08:57:08.990385Z",
+      "text": "The concert begins at 8 PM [P21] [V02].",
+      "citations": [
+        "P21",
+        "V02"
+      ],
+      "model": "profile/local-coder",
+      "source": "generation"
+    },
+    {
+      "round": 3,
+      "revision": 2,
+      "audience": "staff",
+      "query": "What happened at Civic Hall?",
+      "ids": [
+        "S42",
+        "V02"
+      ],
+      "contextSha256": "2833ecf79bf705b1cd0e55289855886298676723b2bc08a1355ff690ab6b31a3",
+      "time": "2026-12-17T08:57:09.409831Z",
+      "text": "Lea Virellune rehearsed on double bass at Civic Hall [S42], and a quartet concert there had doors at seven with the concert beginning at 8 PM [V02].",
+      "citations": [
+        "S42",
+        "V02"
+      ],
+      "model": "profile/local-coder",
+      "source": "generation"
+    },
+    {
+      "round": 3,
+      "revision": 2,
+      "audience": "staff",
+      "query": "Who played bass?",
+      "ids": [
+        "C04",
+        "E09",
+        "F17",
+        "S42",
+        "T08"
+      ],
+      "contextSha256": "61beb5530005d67ffe1109bf09bb6ff990cfe4811cc34c2238d45b76abfe22d7",
+      "time": "2026-12-17T08:57:10.020628Z",
+      "text": "Lea Virellune played double bass [E09] [F17] [S42] [T08].",
+      "citations": [
+        "E09",
+        "F17",
+        "S42",
+        "T08"
+      ],
+      "model": "profile/local-coder",
+      "source": "generation"
+    },
+    {
+      "round": 3,
+      "revision": 2,
+      "audience": "staff",
+      "query": "What time does the concert start?",
+      "ids": [
+        "P21",
+        "V02"
+      ],
+      "contextSha256": "5f7f2d63e807f3d9f9b037de4dd39f360c28f89f6b28bd1d58aaec5f3b7c81aa",
+      "time": "2026-12-17T08:57:10.376197Z",
+      "text": "The concert begins at 8 PM [P21] [V02].",
+      "citations": [
+        "P21",
+        "V02"
+      ],
+      "model": "profile/local-coder",
+      "source": "generation"
+    }
+  ]
+}
