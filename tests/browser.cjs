@@ -160,11 +160,11 @@ async function main(){
       assert.match(await text("article:last-child blockquote"),/8 PM/)
       await click("#pair")
       assert.equal(await page.locator(".fail").count(),1)
-      assert.match(await text("#source"),/Synthetic controls/)
+      assert.match(await text("#source"),/Simulated faults/)
       for(const [mode,count] of [["stale",2],["text",1],["overblock",1]]){
         await click("#"+mode)
         await fits()
-        assert.match(await text("#source"),/Synthetic control/)
+        assert.match(await text("#source"),/Simulated fault/)
         assert.equal(await page.locator(".fail").count(),count)
         assert.equal(await text("article:last-child blockquote"),
           require("../evidence/benchmark/"+mode+".json").trials[3].text)

@@ -11,8 +11,8 @@ Frame 17 is a reproducible withdrawal test for AI-assisted archives. It checks w
 [Launch the live interactive demo](https://simossss.github.io/frame-17/). To try it offline, open `index.html` from a downloaded copy.
 
 1. **Begin the experiment.** See what happens when a fictional musician withdraws public access to her photograph.
-2. **Try the search.** Ask about Civic Hall and trace a deliberately stale answer back to its sources.
-3. **See the evidence.** Compare the reference run with three injected faults. Open the [technical sandbox](https://simossss.github.io/frame-17/sandbox.html) to inspect the answers, change the audience or import your own observations.
+2. **Open the search.** Ask about Civic Hall and trace a deliberately stale answer back to its sources.
+3. **See the results.** Compare the reference run with three injected faults. Open the [technical sandbox](https://simossss.github.io/frame-17/sandbox.html) to inspect the answers, change the audience or import your own observations.
 
 ## Why a separate withdrawal test?
 
@@ -49,7 +49,7 @@ For a different local gateway, `FRAME17_PROFILE` selects its stable profile alia
 
 [SQLite retrieval](src/catalogue.py) walks the archive’s source links. [The experiment](src/experiment.py) passes actual hits to the model. [The scorer](src/observations.js) evaluates completed observations with a separate [policy implementation](src/engine.js). [Isolation tests](tests/test_boundary.py) change the catalogue policy without changing the evaluator. [Blind scoring tests](tests/test_benchmark.py) strip configuration labels and check that every score stays the same.
 
-The original **Try the withdrawal** simulation and the paired **Same IDs** example use fixed fictional data. AI tools assisted with code, test drafts and review. Both pages work offline. Keep `index.html`, `sandbox.html`, `LICENSE` and `DISTRIBUTION.md` together.
+The original **Test the withdrawal** simulation and the paired **Matching IDs** example use fixed fictional data. AI tools assisted with code, test drafts and review. Both pages work offline. Keep `index.html`, `sandbox.html`, `LICENSE` and `DISTRIBUTION.md` together.
 
 ## License and plans
 

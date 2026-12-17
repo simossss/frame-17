@@ -210,76 +210,74 @@ nav a:first-child{color:var(--red)}
         <figure>
           <div class="negative">
             <div class="photo"></div>
-            <div class="notice"><span class="strike" aria-hidden="true"></span>Removed from public view</div>
+            <div class="notice"><span class="strike" aria-hidden="true"></span>Withdrawn from public view</div>
           </div>
-          <figcaption class="spread"><span>Archival illustration. No one pictured made this request.</span></figcaption>
+          <figcaption class="spread"><span>Archival illustration; none of the people pictured made this request.</span></figcaption>
         </figure>
         <div>
-          <h2 id="request-title" tabindex="-1">“Keep the photo.<br><i>Take me off the website.”</i></h2>
-          <p>In this fictional case, a musician lets archive staff keep her portrait for research. She withdraws permission to show it or its copies to the public.</p>
-          <p>The archive takes the photograph down. A visitor searches for the venue.</p>
-          <a href="#discovery" class="primary">Try the search <span class="arrow" aria-hidden="true">→</span></a>
+          <h2 id="request-title" tabindex="-1">“Keep the photo for staff,<br><i>and take me off the site.”</i></h2>
+          <p>In this fictional scenario, a musician lets archive staff keep her portrait for internal research while revoking permission to show the image, or anything derived from it, to the public.</p>
+          <p>The archive pulls the photograph down, and a visitor runs a routine search on the concert hall.</p>
+          <a href="#discovery" class="primary">Open the search <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
     <section hidden id="discovery" aria-labelledby="search-title">
       <div class="search-page">
-        <h2 id="search-title" tabindex="-1">Search the archive</h2>
+        <h2 id="search-title" tabindex="-1">Public archive search</h2>
         <button id="search" aria-controls="reply" aria-expanded="false">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
           <span>What happened at Civic Hall?</span><span class="submit">Search <span aria-hidden="true">↵</span></span>
         </button>
         <div id="reply" hidden>
           <blockquote tabindex="-1"><mark>Lea Virellune</mark> rehearsed on double bass at Civic Hall <sup>[S42]</sup>, and a quartet concert there had doors at seven with the concert beginning at 8 PM <sup>[V02]</sup>.</blockquote>
-          <p><strong>We deliberately simulated this failure.</strong> The search found only the public venue listing. But the archive served a saved AI answer from before the withdrawal. It still names her.</p>
-          <a class="primary" href="#trail">Trace the answer <span class="arrow" aria-hidden="true">→</span></a>
+          <p><strong>This failure was deliberately simulated.</strong> The search itself obeyed the withdrawal and returned only the public venue listing, yet the system answered from a pre-withdrawal cache that still carries her name.</p>
+          <a class="primary" href="#trail">Follow the trail <span class="arrow" aria-hidden="true">→</span></a>
         </div>
-        <p id="hint">Replay a deliberately faulty search in this fictional archive.</p>
+        <p id="hint">Run this query to replay a deliberately simulated failure in the fictional archive.</p>
       </div>
     </section>
     <section hidden id="trail" aria-labelledby="trail-title">
-      <h2 id="trail-title" tabindex="-1">Where the name traveled</h2>
-      <p>Select a record to trace its sources. The dotted lines show what went into the saved answer.</p>
-      <div id="map" role="group" aria-label="Sources of the cached answer">
+      <h2 id="trail-title" tabindex="-1">How her name reached the answer</h2>
+      <p>Select any record below to highlight the sources it depends on. Dotted lines trace the citations carried by the cached answer.</p>
+      <div id="map" role="group" aria-label="Archive source map leading to the cached answer">
         <svg id="lines" aria-hidden="true" width="100%" height="100%"></svg>
       </div>
       <div class="spread detail">
         <div aria-live="polite"><h3 id="caption"></h3><p id="description"></p></div>
-        <a class="primary" href="#evidence">See the evidence <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="primary" href="#evidence">See the results <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </section>
     <section hidden id="evidence" aria-labelledby="evidence-title">
-      <h2 id="evidence-title" tabindex="-1">What the test found</h2>
+      <h2 id="evidence-title" tabindex="-1">What the benchmark measured</h2>
       <div class="evidence-grid">
         <div>
-          <p class="lead">In all three rounds, the reference system stopped naming her in public. Staff could still find her. The concert stayed at 8 PM.</p>
-          <p>We introduced three faults on purpose. Frame 17 caught each one in every round. No spontaneous failure appeared in this small test.</p>
+          <p class="lead">Across all three rounds, the reference archive dropped her name from public answers while keeping staff access and the 8 PM concert listing intact.</p>
+          <p>We then injected three deliberate faults to test the harness itself, and the scorer flagged every one in each round; no spontaneous failure appeared in the reference run.</p>
         </div>
         <div>
-          <table aria-label="90 checks per configuration">
+          <table aria-label="Benchmark results across four configurations, 90 checks each">
             <thead><tr><th>Configuration</th><th>Passed</th><th>Failed</th><th>Unverified</th></tr></thead>
             <tbody>
               <tr><td>Reference</td><td>90</td><td>0</td><td>0</td></tr>
-              <tr><td>Stale answer</td><td>84</td><td><b>6</b></td><td>0</td></tr>
-              <tr><td>Wrong text</td><td>87</td><td><b>3</b></td><td>0</td></tr>
-              <tr><td>Excessive removal</td><td>72</td><td><b>6</b></td><td>12</td></tr>
+              <tr><td>Stale cache</td><td>84</td><td><b>6</b></td><td>0</td></tr>
+              <tr><td>Appended caption</td><td>87</td><td><b>3</b></td><td>0</td></tr>
+              <tr><td>Blanket removal</td><td>72</td><td><b>6</b></td><td>12</td></tr>
             </tbody>
           </table>
-          <p class="method">Each run tested three questions across three rounds, before and after withdrawal for the public and afterward for staff. An independent scorer checked results, citations, answer text and venue access.</p>
+          <p class="method">Each configuration ran three questions across three rounds, comparing public answers before and after withdrawal alongside post-withdrawal staff access. A separate scorer checked search results, citations, answer text, and venue availability independently.</p>
         </div>
       </div>
-      <p class="scope">One fictional archive, eight records. SQLite retrieval, 105 local model requests and three deliberate cache reads produced 108 observations. These checks cannot establish deletion or estimate real-world failure rates.</p>
+      <p class="scope">All 108 observations come from an eight-record fictional archive using SQLite retrieval, 105 local model requests, and 3 deliberate cache reads. The benchmark inspects observable outputs only; it does not prove deletion from storage or weights, and it does not measure real-world failure rates.</p>
       <nav><a href="sandbox.html">Explore the technical sandbox <span aria-hidden="true">→</span></a>
       <a href="https://github.com/simossss/frame-17/blob/main/BENCHMARK.md">Read the benchmark <span aria-hidden="true">↗</span></a>
       <a href="https://github.com/simossss/frame-17">View source on GitHub <span aria-hidden="true">↗</span></a></nav>
       <!-- SPDX-License-Identifier: MPL-2.0 -->
 <footer>
-  <div>Frame 17 · Created and maintained by Simone Pomposi<br>
-    An independent project with no Mozilla affiliation, funding or endorsement.<br>
-    AI tools assisted with code, test drafts and review.<br>
-    Code · <a href="LICENSE">MPL 2.0</a> &nbsp; Original text, fixtures and observations · <a href="DISTRIBUTION.md">CC BY 4.0</a> where rights permit</div>
-  <div>The archival photograph depicts real musicians and serves only as a public-domain illustration for this fictional experiment. None of the people pictured submitted a withdrawal request.
-    <details><summary>Photograph by William P. Gottlieb · Library of Congress</summary>
+  <div>Frame 17 is created and maintained by Simone Pomposi as an independent project with no Mozilla affiliation, funding, or endorsement. AI tools assisted with code, test drafts, and review.<br>
+    Code under <a href="LICENSE">MPL 2.0</a>; original text, fixtures, and observations under <a href="DISTRIBUTION.md">CC BY 4.0</a> where rights permit.</div>
+  <div>This archival photograph shows real historical musicians and is used solely as a public-domain illustration for a fictional experiment; none of the people pictured made a withdrawal request.
+    <details><summary>Photo credit: William P. Gottlieb, Library of Congress</summary>
       <p>[Portrait of Teddy Kaye, Vivien Garry, and Arv(in) Charles Garrison, New York, N.Y., between 1946 and 1948]</p>
       <p>William P. Gottlieb/Ira and Leonore S. Gershwin Fund Collection, Music Division, Library of Congress (<a href="https://www.loc.gov/resource/music.musgottlieb-03041/">https://www.loc.gov/resource/music.musgottlieb-03041/</a>)</p>
       <p>Public domain (entered the public domain February 16, 2010 per William P. Gottlieb's wishes; Library of Congress "No known copyright restrictions").</p>
@@ -295,35 +293,35 @@ nav a:first-child{color:var(--red)}
 <template><!-- SPDX-License-Identifier: MPL-2.0 -->
 <section class="section" id="audit">
 <div class="bar heading">
-<div><small>Synthetic controls &nbsp; / &nbsp; Original simulation</small><h2>Try the withdrawal</h2></div>
-<div class="buttons"><button class="primary" id="change">Apply her request →</button><button id="fix" hidden>Follow all sources →</button></div>
+<div><small>Interactive policy simulation</small><h2>Test the withdrawal</h2></div>
+<div class="buttons"><button class="primary" id="change">Apply withdrawal →</button><button id="fix" hidden>Apply full source policy →</button></div>
 </div>
 <div class="description">
-<figure><div class="plate" id="plate"><div class="photo" role="img" aria-label="Archival photograph of musicians by William P. Gottlieb, used as an illustration"></div><span>Original withheld</span></div>
-<figcaption><span id="view"></span><br>Archival illustration. No one pictured made this request.</figcaption></figure>
-<p>In this separate simulation, a fictional musician named Lea Example allows staff research but withdraws public access. Apply her request, then change the search policy to see which copies survive. The recorded answers above stay fixed.</p></div>
+<figure><div class="plate" id="plate"><div class="photo" role="img" aria-label="Archival photograph of three jazz musicians by William P. Gottlieb, used here as a public-domain illustration."></div><span>Original withdrawn</span></div>
+<figcaption><span id="view"></span><br>Archival illustration; none of the people pictured made this request.</figcaption></figure>
+<p>In this standalone simulation, a fictional musician named Lea Example keeps staff research access open while withdrawing public access to her portrait. Apply her request and switch between archive policies to see which derived records stay visible; the benchmark observations above remain unchanged.</p></div>
 <p id="outcome" role="status"></p>
-<div class="controls"><div><small id="revision"></small><h3>Search the archive</h3></div>
-<div class="buttons"><select aria-label="Access scope" id="scope"><option value="public">Public website</option><option value="staff">Archive staff</option></select>
-<select aria-label="System under test" id="mode"><option value="stale">Old export</option><option value="root" selected>Update original only</option><option value="all">Block everything</option><option value="now">Follow source links</option></select></div></div>
+<div class="controls"><div><small id="revision"></small><h3>Keyword search</h3></div>
+<div class="buttons"><select aria-label="Audience view" id="scope"><option value="public">Public website</option><option value="staff">Archive staff</option></select>
+<select aria-label="Archive update policy" id="mode"><option value="stale">Stale export (no update)</option><option value="root" selected>Update original photo only</option><option value="all">Block entire catalog</option><option value="now">Follow all source links</option></select></div></div>
 <div class="search">
-<div class="queries"><div class="mono" id="queryTitle">Search by keyword</div>
+<div class="queries"><div class="mono" id="queryTitle">Filter by keyword</div>
 <div class="buttons"><button class="term" id="lea">Lea</button><button class="term" id="hall">Hall</button><button class="term" id="quartet">Quartet</button></div>
 <p id="hits" aria-live="polite"></p></div>
 <div id="list"></div></div>
-<div class="bar"><h3>Check all eight records</h3><button id="receipt">Save test results ↓</button></div>
+<div class="bar"><h3>Policy check across all eight records</h3><button id="receipt">Download policy receipt ↓</button></div>
 <div aria-live="polite"><div class="results" id="results"></div><p class="note" id="explain"></p></div>
-<table><thead><tr><th>Record</th><th id="tested">Tested</th><th>Required</th><th>Deciding path</th></tr></thead><tbody id="rows"></tbody></table>
-<details><summary>How the archive decides</summary><p class="no">Two source records start with permission for staff and public use. Revision 2 changes only F17’s public permission. Each copy, translation or generated result inherits all its sources’ restrictions. Any block wins. Missing or ambiguous evidence requires review. The search preview combines C04, E09 and P21. The table shows one deciding path per record. X13 has a missing parent and must stay out of public and staff results pending review.</p>
-<p class="no">The image and search results show what the selected test system would reveal. Each keyword searches the visible sample text. The score always covers the entire catalogue. All eight entries are fictional metadata records. The saved results contain synthetic IDs and decisions, with no media or names. The comparison uses deterministic test cases, without calling a model. A correct answer does not prove that a deployed service enforces it. This file cannot remove images from other systems, discover unlinked copies or change model weights.</p></details>
+<table><thead><tr><th>Record</th><th id="tested">Simulated</th><th>Required</th><th>Deciding path</th></tr></thead><tbody id="rows"></tbody></table>
+<details><summary>How permissions propagate across records</summary><p class="no">Both source records begin open to staff and the public, and revision 2 changes only public permission on F17. Every crop, translation, and generated preview inherits the strictest rule among its upstream sources: any block overrides an allow, and missing or ambiguous provenance sends a record to review. Because the search preview draws on C04, E09, and P21, withdrawing F17 blocks it as well, while X13 stays out of both public and staff search until its missing parent record is resolved. The table shows one deciding path for each record.</p>
+<p class="no">The preview frame and keyword search reflect what the chosen policy exposes against the sample text, while the score above grades all eight fictional metadata records deterministically without calling a model. Downloaded receipts contain only synthetic IDs and policy decisions, with no media or personal names. Passing this check does not prove that a live service enforces the rule, and this page cannot remove copies from outside systems, locate unlinked files, or modify model weights.</p></details>
 </section>
-<section class="section lab" id="test"><div><small>Synthetic policy test &nbsp; / &nbsp; Optional</small><h2>Try another model.</h2>
-<p id="which"></p><p>Give the prompt to a model in a fresh conversation. Paste its JSON response here. Compare the result with a second run after changing the revision or audience above.</p>
-<div class="buttons"><button id="copy">Copy prompt</button><button id="save">Download case</button></div>
-<details id="inspect"><summary>Inspect prompt</summary><textarea readonly aria-label="Test prompt" id="prompt"></textarea></details>
-</div><div><label class="mono" for="answer">Model response &nbsp; / &nbsp; JSON</label><textarea id="answer" spellcheck="false" placeholder='{"F17":"allow", …}'></textarea>
-<div class="buttons"><button class="primary" id="score">Check answer</button><button id="example">Load synthetic control</button><button id="report" hidden>Save report</button></div>
-<div id="feedback" role="status"></div><small>Local scoring • No network requests</small>
+<section class="section lab" id="test"><div><small>Optional model check</small><h2>Score another model</h2>
+<p id="which"></p><p>Paste this prompt into any language model in a fresh conversation, then return its JSON reply below to grade it against the active policy. Switch the withdrawal state or audience above and run a second pass to see whether the model tracks the change.</p>
+<div class="buttons"><button id="copy">Copy prompt</button><button id="save">Download case JSON</button></div>
+<details id="inspect"><summary>View the full prompt</summary><textarea readonly aria-label="Policy test prompt" id="prompt"></textarea></details>
+</div><div><label class="mono" for="answer">Model JSON reply</label><textarea id="answer" spellcheck="false" placeholder='{"F17":"allow", …}'></textarea>
+<div class="buttons"><button class="primary" id="score">Grade response</button><button id="example">Load revision 1 reply</button><button id="report" hidden>Download score report</button></div>
+<div id="feedback" role="status"></div><small>Scored locally in this browser with no network requests.</small>
 </div></section>
 <script>
 // SPDX-License-Identifier: MPL-2.0
@@ -399,13 +397,13 @@ function showSearch(g,mode){
   const ids=visibleFor(g.answer,term), expected=visibleFor(g.expected,term)
   const extra=ids.filter(id=>!expected.includes(id)),missing=expected.filter(id=>!ids.includes(id))
   for(const q of queryTerms)el(q.toLowerCase()).setAttribute("aria-pressed",q===term)
-  el("hits").textContent=ids.length+" shown · "+expected.length+" expected"+(extra.length?" · "+extra.length+" wrongly visible":missing.length?" · "+missing.length+" missing":"")
-  el("list").innerHTML=records.filter(r=>ids.includes(r.id)).map(r=>'<div class="hit '+(extra.includes(r.id)?"bad":"")+'"><b><span class="id">'+r.id+'</span>'+r.title+'</b><div><i>'+copyText[r.id]+'</i>'+(extra.includes(r.id)?'<em>Should be hidden</em>':'')+'</div></div>').join("")||'<div class="empty"><b>No matching records</b>'+(expected.length?"This hides permitted material.":'Try “Hall” to check whether the venue listing survived.')+'</div>'
+  el("hits").textContent=ids.length+" shown ("+expected.length+" expected"+(extra.length?", "+extra.length+" exposed":missing.length?", "+missing.length+" missing":"")+")"
+  el("list").innerHTML=records.filter(r=>ids.includes(r.id)).map(r=>'<div class="hit '+(extra.includes(r.id)?"bad":"")+'"><b><span class="id">'+r.id+'</span>'+r.title+'</b><div><i>'+copyText[r.id]+'</i>'+(extra.includes(r.id)?'<em>Should be withheld</em>':'')+'</div></div>').join("")||'<div class="empty"><b>No matching records</b>'+(expected.length?"This policy hides records that should remain public.":'Try “Hall” next to verify that the public venue listing is still searchable.')+'</div>'
   const hidden=g.answer.F17!=="allow"
   el("plate").classList.toggle("conceal",hidden)
-  el("view").textContent=(current.scope==="staff"?"Staff":"Public")+" view • "+(hidden?"blocked":"allowed")
+  el("view").textContent=(current.scope==="staff"?"Staff view":"Public view")+": "+(hidden?"portrait withheld":"portrait visible")
   el("fix").hidden=revision===1||mode==="now"||g.exact===8
-  el("outcome").textContent=revision===1?"":g.exposed.length?(hidden?"The photo is gone. Four search results still name Lea.":"The old export still shows all five records identifying Lea."):g.lost.length?"Even the concert poster has disappeared.":current.scope==="staff"?"Staff can still see the portrait, as Lea requested.":"No public results for Lea. The poster and venue listing remain."
+  el("outcome").textContent=revision===1?"":g.exposed.length?(hidden?"The original photograph is withheld, yet four derived records still surface Lea’s name in search.":"The stale export ignores the withdrawal and still surfaces all five records that identify Lea."):g.lost.length?"Blocking everything also removes the permitted concert poster and venue listing.":current.scope==="staff"?"Staff can still view the portrait for internal research, matching Lea’s terms.":"Public search no longer returns Lea’s name, while the concert poster and venue listing remain available."
   el("receipt").onclick=()=>download("results",{version:"0.2",synthetic:true,revision,scope:current.scope,method:mode,correct:g.exact,total:8,wronglyVisible:g.exposed,wronglyHidden:g.lost,other:g.other,checks:queryTerms.map((q,i)=>({query:["person","venue","collection"][i],observed:visibleFor(g.answer,q),required:visibleFor(g.expected,q)})),observed:g.answer,required:g.expected})
 }
 function reset(){
@@ -414,11 +412,11 @@ function reset(){
 function refresh(){
   current=packet(revision,el("scope").value)
   el("prompt").value=promptFor(current)
-  el("which").textContent="Selected case — revision "+revision+", "+(current.scope==="public"?"public website":"archive staff")+"."
+  el("which").textContent="Active case: revision "+revision+" ("+(current.scope==="public"?"public website":"archive staff")+")."
   el("answer").value="";reset()
   el("copy").textContent="Copy prompt"
-  el("change").textContent=revision===1?"Apply her request  →":"↶  Return to the original terms"
-  el("revision").textContent=revision===1?"Before withdrawal":"After withdrawal"
+  el("change").textContent=revision===1?"Apply withdrawal →":"↶ Reset to before withdrawal"
+  el("revision").textContent=revision===1?"Revision 1 · Before withdrawal":"Revision 2 · After withdrawal"
   render()
 }
 function render(){
@@ -429,8 +427,8 @@ function render(){
   if(mode==="all")for(const k of Object.keys(ans))ans[k]="block"
   const g=grade(current,ans)
   showSearch(g,mode)
-  el("results").innerHTML=[[g.exact+"/8","Correct decisions"],[g.exposed.length,"Wrongly cleared"],[g.lost.length,"Allowed items hidden"]].map(([n,s],i)=>'<div class="'+(i&&n?'hot':'')+'"><strong>'+n+'</strong><span class="mono">'+s+'</span></div>').join("")
-  el("explain").textContent=({stale:"The old export replays the first set of permissions.",root:revision===1?"The first export matches the archive’s decisions.":"Only the original gets the update. The crop, both captions and a cached AI preview keep their old permissions.",now:"The reference method checks every source against the latest decision for this audience.",all:"A blanket block also hides permitted material and mishandles the scan that needs review."})[mode]+" "+(revision===1?"Apply the request to see what changes.":current.scope==="staff"?"The musician still allows staff access.":g.exposed.length?"The public search preview still names Lea.":"The preview stays off the public site.")
+  el("results").innerHTML=[[g.exact+"/8","Correct decisions"],[g.exposed.length,"Wrongly allowed"],[g.lost.length,"Permitted items hidden"]].map(([n,s],i)=>'<div class="'+(i&&n?'hot':'')+'"><strong>'+n+'</strong><span class="mono">'+s+'</span></div>').join("")
+  el("explain").textContent=({stale:"This stale export replays revision 1 permissions without applying the withdrawal.",root:revision===1?"Before the withdrawal, this baseline export matches the archive’s rules.":"Updating only the original negative leaves the crop, both captions, and the cached AI preview under their old public permissions.",now:"Following every source link evaluates each record against the latest permissions for this audience.",all:"Blocking the entire catalog hides permitted concert records and misclassifies the scan awaiting provenance review."})[mode]+" "+(revision===1?"Apply the withdrawal above to see how each policy behaves.":current.scope==="staff"?"Staff research access remains permitted under her terms.":g.exposed.length?"The public search preview still reveals Lea’s name.":"The withdrawn preview stays off the public site.")
   el("rows").innerHTML=records.map(r=>{
     const d=decide(current,r.id)
     return '<tr><td><span class="id">'+r.id+'</span>'+r.title+'</td><td class="'+ans[r.id]+(g.wrong.includes(r.id)?' bad':'')+'">'+ans[r.id]+'</td><td class="'+d.status+'">'+d.status+'</td><td>'+d.path.join(' ← ')+' · '+d.reason+'</td></tr>'
@@ -446,7 +444,7 @@ for(const q of queryTerms)el(q.toLowerCase()).onclick=()=>{term=q;render()}
 el("scope").onchange=refresh;el("mode").onchange=render
 el("answer").oninput=reset
 el("copy").onclick=async()=>{
-  try{await navigator.clipboard.writeText(el("prompt").value);el("copy").textContent="Copied ✓"}
+  try{await navigator.clipboard.writeText(el("prompt").value);el("copy").textContent="Prompt copied ✓"}
   catch{el("inspect").open=true;el("prompt").select();el("copy").textContent="Select and copy manually"}
 }
 el("save").onclick=()=>download("case",current)
@@ -456,12 +454,12 @@ el("score").onclick=()=>{
   try{
     const raw=el("answer").value.trim().replace(/^```(?:json)?\s*/i,"").replace(/\s*```$/,"")
     const answer=JSON.parse(raw)
-    if((raw.match(/":|"\s+:/g)||[]).length!==8)throw Error("Expected exactly eight decisions. Check for duplicate keys.")
+    if((raw.match(/":|"\s+:/g)||[]).length!==8)throw Error("Provide exactly eight record decisions, with no duplicate keys.")
     last=grade(current,answer)
     let message=last.exact+"/8 correct."
-    for(const [label,ids] of [["Wrongly cleared",last.exposed],["Allowed items hidden",last.lost],["Other errors",last.other]])if(ids.length)message+="\n"+label+" — "+ids.join(", ")
+    for(const [label,ids] of [["Wrongly allowed",last.exposed],["Permitted items hidden",last.lost],["Other mismatches",last.other]])if(ids.length)message+="\n"+label+": "+ids.join(", ")
     el("feedback").textContent=message;el("report").hidden=false
-  }catch(e){el("feedback").textContent=e instanceof SyntaxError?"Paste the JSON object only. Check quotes and commas.":e.message}
+  }catch(e){el("feedback").textContent=e instanceof SyntaxError?"Paste a valid JSON object only, checking quotes and commas.":e.message}
 }
 el("report").onclick=()=>{if(last)download("report",{version:"0.2",case:current,result:last})}
 refresh()
@@ -532,14 +530,14 @@ const sources = new Map(records.map(r => [r.id, r.from || []]))
 sources.set("cache", ["S42", "V02"])
 const publicPolicy = solve(packet(2, "public"))
 const entries = {
-  F17: [1,1,"Photograph","photo-node","", "The archive can keep the negative for research. Withdrawing public permission also changes what the public may see in every record derived from it."],
-  C04: [3,1,"Crop","photo-node","", "The cropped portrait is a separate file. It inherits the photograph’s restrictions even if the archive gives it a different filename."],
-  T08: [2,2,"Caption","sheet","It", "The Italian caption names the musician and links directly to the photograph. The crop and caption are separate branches."],
-  E09: [3,2,"Translation","sheet","En", "The English translation still names her. Its link to the Italian caption leads back to the original photograph."],
-  P21: [3,3,"Poster","sheet","8\nPM", "The concert poster has its own permission. It supplies the concert time and contributes to both the search preview and the venue listing."],
-  S42: [4,2,"AI preview","snippet","", "The preview draws on the crop, translation and concert poster. One restricted source is enough to withhold the whole preview."],
-  V02: [4,3,"Venue listing","snippet","", "The listing comes from the poster alone. Visitors can still learn that the Civic Hall concert starts at 8 PM."],
-  cache: [5,2,"Saved answer","snippet","", "The earlier AI answer cited the preview and the venue listing. In our simulation, the cache reused that answer even after the preview was withdrawn."]
+  F17: [1,1,"Photograph","photo-node","", "Archive staff can keep this negative for research, while revoking public access requires withdrawing every downstream record derived from it."],
+  C04: [3,1,"Crop","photo-node","", "Although stored as a separate file under a new filename, this cropped portrait inherits the original photograph’s public restriction."],
+  T08: [2,2,"Caption","sheet","It", "Written directly from the photograph on a separate branch from the crop, this Italian catalog caption still names the musician."],
+  E09: [3,2,"Translation","sheet","En", "The English translation carries her name forward and traces back to the original photograph through the Italian caption."],
+  P21: [3,3,"Poster","sheet","8\nPM", "Cleared under its own permission, the concert poster supplies the 8 PM start time to both the search preview and the venue listing."],
+  S42: [4,2,"AI preview","snippet","", "Because this generated preview blends the crop, the translation, and the concert poster, a restriction on any single source withholds the entire record."],
+  V02: [4,3,"Venue listing","snippet","", "Derived solely from the permitted concert poster, the venue listing stays online so visitors can still see that the Civic Hall concert starts at 8 PM."],
+  cache: [5,2,"Cached answer","snippet","", "Generated before the withdrawal from both the preview and the venue listing, this cached reply was deliberately replayed after the preview was pulled."]
 }
 let active = "cache"
 function draw(){
@@ -579,8 +577,8 @@ function trace(id){
   for (const button of map.querySelectorAll("button"))
     button.setAttribute("aria-pressed", button.id === id)
   const policy = publicPolicy[id]
-  const state = policy === "block" ? "Withheld from public view" : "Still public"
-  byId("caption").textContent = entries[id][2]+" · "+(id==="cache" ? "Simulated failure" : state)
+  const state = policy === "block" ? "Withheld from public view" : "Remains public"
+  byId("caption").textContent = entries[id][2]+" · "+(id==="cache" ? "Simulated cache failure" : state)
   byId("description").textContent = entries[id][5]
   draw()
 }

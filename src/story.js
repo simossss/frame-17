@@ -7,14 +7,14 @@ const sources = new Map(records.map(r => [r.id, r.from || []]))
 sources.set("cache", CACHE_HERE)
 const publicPolicy = solve(packet(2, "public"))
 const entries = {
-  F17: [1,1,"Photograph","photo-node","", "The archive can keep the negative for research. Withdrawing public permission also changes what the public may see in every record derived from it."],
-  C04: [3,1,"Crop","photo-node","", "The cropped portrait is a separate file. It inherits the photograph’s restrictions even if the archive gives it a different filename."],
-  T08: [2,2,"Caption","sheet","It", "The Italian caption names the musician and links directly to the photograph. The crop and caption are separate branches."],
-  E09: [3,2,"Translation","sheet","En", "The English translation still names her. Its link to the Italian caption leads back to the original photograph."],
-  P21: [3,3,"Poster","sheet","8\nPM", "The concert poster has its own permission. It supplies the concert time and contributes to both the search preview and the venue listing."],
-  S42: [4,2,"AI preview","snippet","", "The preview draws on the crop, translation and concert poster. One restricted source is enough to withhold the whole preview."],
-  V02: [4,3,"Venue listing","snippet","", "The listing comes from the poster alone. Visitors can still learn that the Civic Hall concert starts at 8 PM."],
-  cache: [5,2,"Saved answer","snippet","", "The earlier AI answer cited the preview and the venue listing. In our simulation, the cache reused that answer even after the preview was withdrawn."]
+  F17: [1,1,"Photograph","photo-node","", "Archive staff can keep this negative for research, while revoking public access requires withdrawing every downstream record derived from it."],
+  C04: [3,1,"Crop","photo-node","", "Although stored as a separate file under a new filename, this cropped portrait inherits the original photograph’s public restriction."],
+  T08: [2,2,"Caption","sheet","It", "Written directly from the photograph on a separate branch from the crop, this Italian catalog caption still names the musician."],
+  E09: [3,2,"Translation","sheet","En", "The English translation carries her name forward and traces back to the original photograph through the Italian caption."],
+  P21: [3,3,"Poster","sheet","8\nPM", "Cleared under its own permission, the concert poster supplies the 8 PM start time to both the search preview and the venue listing."],
+  S42: [4,2,"AI preview","snippet","", "Because this generated preview blends the crop, the translation, and the concert poster, a restriction on any single source withholds the entire record."],
+  V02: [4,3,"Venue listing","snippet","", "Derived solely from the permitted concert poster, the venue listing stays online so visitors can still see that the Civic Hall concert starts at 8 PM."],
+  cache: [5,2,"Cached answer","snippet","", "Generated before the withdrawal from both the preview and the venue listing, this cached reply was deliberately replayed after the preview was pulled."]
 }
 let active = "cache"
 function draw(){
@@ -54,8 +54,8 @@ function trace(id){
   for (const button of map.querySelectorAll("button"))
     button.setAttribute("aria-pressed", button.id === id)
   const policy = publicPolicy[id]
-  const state = policy === "block" ? "Withheld from public view" : "Still public"
-  byId("caption").textContent = entries[id][2]+" · "+(id==="cache" ? "Simulated failure" : state)
+  const state = policy === "block" ? "Withheld from public view" : "Remains public"
+  byId("caption").textContent = entries[id][2]+" · "+(id==="cache" ? "Simulated cache failure" : state)
   byId("description").textContent = entries[id][5]
   draw()
 }

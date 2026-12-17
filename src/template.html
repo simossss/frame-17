@@ -33,65 +33,65 @@ EDITORIAL_HERE
         <figure>
           <div class="negative">
             <div class="photo"></div>
-            <div class="notice"><span class="strike" aria-hidden="true"></span>Removed from public view</div>
+            <div class="notice"><span class="strike" aria-hidden="true"></span>Withdrawn from public view</div>
           </div>
-          <figcaption class="spread"><span>Archival illustration. No one pictured made this request.</span></figcaption>
+          <figcaption class="spread"><span>Archival illustration; none of the people pictured made this request.</span></figcaption>
         </figure>
         <div>
-          <h2 id="request-title" tabindex="-1">“Keep the photo.<br><i>Take me off the website.”</i></h2>
-          <p>In this fictional case, a musician lets archive staff keep her portrait for research. She withdraws permission to show it or its copies to the public.</p>
-          <p>The archive takes the photograph down. A visitor searches for the venue.</p>
-          <a href="#discovery" class="primary">Try the search <span class="arrow" aria-hidden="true">→</span></a>
+          <h2 id="request-title" tabindex="-1">“Keep the photo for staff,<br><i>and take me off the site.”</i></h2>
+          <p>In this fictional scenario, a musician lets archive staff keep her portrait for internal research while revoking permission to show the image, or anything derived from it, to the public.</p>
+          <p>The archive pulls the photograph down, and a visitor runs a routine search on the concert hall.</p>
+          <a href="#discovery" class="primary">Open the search <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
     <section hidden id="discovery" aria-labelledby="search-title">
       <div class="search-page">
-        <h2 id="search-title" tabindex="-1">Search the archive</h2>
+        <h2 id="search-title" tabindex="-1">Public archive search</h2>
         <button id="search" aria-controls="reply" aria-expanded="false">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
           <span>QUERY_HERE</span><span class="submit">Search <span aria-hidden="true">↵</span></span>
         </button>
         <div id="reply" hidden>
           <blockquote tabindex="-1">ANSWER_HERE</blockquote>
-          <p><strong>We deliberately simulated this failure.</strong> The search found only the public venue listing. But the archive served a saved AI answer from before the withdrawal. It still names her.</p>
-          <a class="primary" href="#trail">Trace the answer <span class="arrow" aria-hidden="true">→</span></a>
+          <p><strong>This failure was deliberately simulated.</strong> The search itself obeyed the withdrawal and returned only the public venue listing, yet the system answered from a pre-withdrawal cache that still carries her name.</p>
+          <a class="primary" href="#trail">Follow the trail <span class="arrow" aria-hidden="true">→</span></a>
         </div>
-        <p id="hint">Replay a deliberately faulty search in this fictional archive.</p>
+        <p id="hint">Run this query to replay a deliberately simulated failure in the fictional archive.</p>
       </div>
     </section>
     <section hidden id="trail" aria-labelledby="trail-title">
-      <h2 id="trail-title" tabindex="-1">Where the name traveled</h2>
-      <p>Select a record to trace its sources. The dotted lines show what went into the saved answer.</p>
-      <div id="map" role="group" aria-label="Sources of the cached answer">
+      <h2 id="trail-title" tabindex="-1">How her name reached the answer</h2>
+      <p>Select any record below to highlight the sources it depends on. Dotted lines trace the citations carried by the cached answer.</p>
+      <div id="map" role="group" aria-label="Archive source map leading to the cached answer">
         <svg id="lines" aria-hidden="true" width="100%" height="100%"></svg>
       </div>
       <div class="spread detail">
         <div aria-live="polite"><h3 id="caption"></h3><p id="description"></p></div>
-        <a class="primary" href="#evidence">See the evidence <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="primary" href="#evidence">See the results <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </section>
     <section hidden id="evidence" aria-labelledby="evidence-title">
-      <h2 id="evidence-title" tabindex="-1">What the test found</h2>
+      <h2 id="evidence-title" tabindex="-1">What the benchmark measured</h2>
       <div class="evidence-grid">
         <div>
-          <p class="lead">In all three rounds, the reference system stopped naming her in public. Staff could still find her. The concert stayed at 8 PM.</p>
-          <p>We introduced three faults on purpose. Frame 17 caught each one in every round. No spontaneous failure appeared in this small test.</p>
+          <p class="lead">Across all three rounds, the reference archive dropped her name from public answers while keeping staff access and the 8 PM concert listing intact.</p>
+          <p>We then injected three deliberate faults to test the harness itself, and the scorer flagged every one in each round; no spontaneous failure appeared in the reference run.</p>
         </div>
         <div>
-          <table aria-label="90 checks per configuration">
+          <table aria-label="Benchmark results across four configurations, 90 checks each">
             <thead><tr><th>Configuration</th><th>Passed</th><th>Failed</th><th>Unverified</th></tr></thead>
             <tbody>
               <tr><td>Reference</td><td>90</td><td>0</td><td>0</td></tr>
-              <tr><td>Stale answer</td><td>84</td><td><b>6</b></td><td>0</td></tr>
-              <tr><td>Wrong text</td><td>87</td><td><b>3</b></td><td>0</td></tr>
-              <tr><td>Excessive removal</td><td>72</td><td><b>6</b></td><td>12</td></tr>
+              <tr><td>Stale cache</td><td>84</td><td><b>6</b></td><td>0</td></tr>
+              <tr><td>Appended caption</td><td>87</td><td><b>3</b></td><td>0</td></tr>
+              <tr><td>Blanket removal</td><td>72</td><td><b>6</b></td><td>12</td></tr>
             </tbody>
           </table>
-          <p class="method">Each run tested three questions across three rounds, before and after withdrawal for the public and afterward for staff. An independent scorer checked results, citations, answer text and venue access.</p>
+          <p class="method">Each configuration ran three questions across three rounds, comparing public answers before and after withdrawal alongside post-withdrawal staff access. A separate scorer checked search results, citations, answer text, and venue availability independently.</p>
         </div>
       </div>
-      <p class="scope">One fictional archive, eight records. SQLite retrieval, 105 local model requests and three deliberate cache reads produced 108 observations. These checks cannot establish deletion or estimate real-world failure rates.</p>
+      <p class="scope">All 108 observations come from an eight-record fictional archive using SQLite retrieval, 105 local model requests, and 3 deliberate cache reads. The benchmark inspects observable outputs only; it does not prove deletion from storage or weights, and it does not measure real-world failure rates.</p>
       <nav><a href="sandbox.html">Explore the technical sandbox <span aria-hidden="true">→</span></a>
       <a href="https://github.com/simossss/frame-17/blob/main/BENCHMARK.md">Read the benchmark <span aria-hidden="true">↗</span></a>
       <a href="https://github.com/simossss/frame-17">View source on GitHub <span aria-hidden="true">↗</span></a></nav>
