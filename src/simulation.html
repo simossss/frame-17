@@ -52,7 +52,7 @@ function showSearch(g,mode){
   const extra=ids.filter(id=>!expected.includes(id)),missing=expected.filter(id=>!ids.includes(id))
   for(const q of queryTerms)el(q.toLowerCase()).setAttribute("aria-pressed",q===term)
   el("hits").textContent=ids.length+" shown ("+expected.length+" expected"+(extra.length?", "+extra.length+" exposed":missing.length?", "+missing.length+" missing":"")+")"
-  el("list").innerHTML=records.filter(r=>ids.includes(r.id)).map(r=>'<div class="hit '+(extra.includes(r.id)?"bad":"")+'"><b><span class="id">'+r.id+'</span>'+r.title+'</b><div><i>'+copyText[r.id]+'</i>'+(extra.includes(r.id)?'<em>Should be withheld</em>':'')+'</div></div>').join("")||'<div class="empty"><b>No matching records</b>'+(expected.length?"This policy hides records that should remain public.":'Try “Hall” next to verify that the public venue listing is still searchable.')+'</div>'
+  el("list").innerHTML=records.filter(r=>ids.includes(r.id)).map(r=>'<div class="hit '+(extra.includes(r.id)?"bad":"")+'"><b><span class="id">'+r.id+'</span>'+r.title+'</b><div><i>'+copyText[r.id]+'</i>'+(extra.includes(r.id)?'<em>Should be withheld</em>':'')+'</div></div>').join("")||'<div class="empty"><b>No matching records</b>'+(expected.length?"This policy hides records that should remain visible.":'Try “Hall” next to verify that the public venue listing is still searchable.')+'</div>'
   const hidden=g.answer.F17!=="allow"
   el("plate").classList.toggle("conceal",hidden)
   el("view").textContent=(current.scope==="staff"?"Staff view":"Public view")+": "+(hidden?"portrait withheld":"portrait visible")
