@@ -16,6 +16,121 @@
   }
   const label = values => !values ? "Unavailable" : values.length ? values.join(" · ") : "None"
   const publicAfter = t=>t.revision===2 && t.audience==="public"
+
+  // Mount shared simulation sections into dedicated views and organize progressive disclosures.
+  function mountViews(){
+    const audit=el("audit")
+    if(audit){
+      el("view-experiment").append(audit)
+      const descP=audit.querySelector(".description p")
+      if(descP)descP.textContent=descP.textContent.replace(
+        "the benchmark observations above remain unchanged",
+        "the benchmark observations in Inspect remain unchanged")
+      const auditHead=audit.querySelector(".heading > div")
+      const auditSmall=auditHead?.querySelector("small")
+      if(auditHead && auditSmall)auditHead.append(auditSmall)
+      const ctrlHead=audit.querySelector(".controls > div:first-child")
+      const revSmall=el("revision")
+      if(ctrlHead && revSmall)ctrlHead.append(revSmall)
+      const table=audit.querySelector("table")
+      const receipt=el("receipt")
+      const methodDetails=audit.querySelector("details")
+      if(methodDetails)methodDetails.id="experiment-method"
+      if(table){
+        const wrap=node("div",undefined,"disclosures")
+        const tableDetails=node("details")
+        tableDetails.id="experiment-table"
+        tableDetails.append(node("summary","Record-by-record policy table (8 records) and receipt"))
+        const body=node("div",undefined,"disclosure-body")
+        if(receipt){
+          const bar=node("div",undefined,"disclosure-tools")
+          bar.append(receipt)
+          body.append(bar)
+        }
+        body.append(table)
+        tableDetails.append(body)
+        wrap.append(tableDetails)
+        if(methodDetails){
+          const mBody=node("div",undefined,"disclosure-body")
+          while(methodDetails.children.length>1)mBody.append(methodDetails.children[1])
+          methodDetails.append(mBody)
+          wrap.append(methodDetails)
+        }
+        audit.append(wrap)
+      }
+    }
+
+    const test=el("test")
+    if(test){
+      el("view-verify").append(test)
+      const leftCol=test.children[0]
+      if(leftCol){
+        const testSmall=leftCol.querySelector(":scope > small")
+        const testH2=leftCol.querySelector(":scope > h2")
+        if(testSmall && testH2)testH2.after(testSmall)
+        for(const p of leftCol.querySelectorAll("p")){
+          if(p.textContent.includes("Switch the withdrawal state or audience above")){
+            p.textContent=p.textContent.replace(
+              "Switch the withdrawal state or audience above and run a second pass to see whether the model tracks the change.",
+              "Switch the withdrawal state or audience in Experiment to run a second pass and check whether the model tracks the change.")
+          }
+        }
+        const saveBtn=el("save")
+        const inspectDetails=el("inspect")
+        const disclosures=node("div",undefined,"disclosures")
+        if(inspectDetails){
+          const iBody=node("div",undefined,"disclosure-body")
+          while(inspectDetails.children.length>1)iBody.append(inspectDetails.children[1])
+          inspectDetails.append(iBody)
+          disclosures.append(inspectDetails)
+        }
+        if(saveBtn){
+          const adv=node("details")
+          adv.id="verify-advanced"
+          adv.append(node("summary","Advanced: download test case JSON"))
+          const body=node("div",undefined,"disclosure-body")
+          body.append(node("p","Download the active policy packet as JSON to inspect or archive the exact test case offline.","no"),saveBtn)
+          adv.append(body)
+          disclosures.append(adv)
+        }
+        leftCol.append(disclosures)
+      }
+    }
+
+    const tabs=["tab-inspect","tab-experiment","tab-verify"].map(el)
+    function activateTab(tab,focusTab){
+      for(const t of tabs){
+        const on=t===tab
+        t.setAttribute("aria-selected",String(on))
+        const panel=el(t.getAttribute("aria-controls"))
+        if(panel)panel.hidden=!on
+      }
+      if(focusTab)tab.focus()
+    }
+    for(const [i,tab] of tabs.entries()){
+      tab.onclick=()=>activateTab(tab,false)
+      tab.onkeydown=e=>{
+        let next=-1
+        if(e.key==="ArrowRight")next=(i+1)%tabs.length
+        else if(e.key==="ArrowLeft")next=(i-1+tabs.length)%tabs.length
+        else if(e.key==="Home")next=0
+        else if(e.key==="End")next=tabs.length-1
+        if(next!==-1){
+          e.preventDefault()
+          activateTab(tabs[next],true)
+        }
+      }
+    }
+    function syncHash(){
+      const h=location.hash.slice(1)
+      if(h==="audit" || h==="experiment")activateTab(el("tab-experiment"),false)
+      else if(h==="test" || h==="verify")activateTab(el("tab-verify"),false)
+      else if(h==="evidence" || h==="inspect")activateTab(el("tab-inspect"),false)
+    }
+    addEventListener("hashchange",syncHash)
+    syncHash()
+  }
+
   function select(key){
     source=key
     run=sources[key].run
@@ -38,6 +153,7 @@
     el("round").value=round
     el("questions").replaceChildren(...observations.questions.map((q,i)=>{
       const b=node("button",["Civic Hall","Bass player","Concert time"][i],"term")
+      b.type="button"
       b.onclick=()=>{query=q;renderEvidence()}
       return b
     }))
@@ -112,12 +228,11 @@
       comparisons:selected.map(i=>({trial:run.trials[i],checks:checks[i]}))},null,2)
   }
 
+  mountViews()
   el("audience").onchange=e=>{audience=e.target.value;renderEvidence()}
   el("round").onchange=e=>{round=Number(e.target.value);renderEvidence()}
   el("paired").onclick=()=>select("pair")
   for(const id of ["local","pair","imported","stale","text","overblock"])el(id).onclick=()=>select(id)
-  el("showPair").onclick=()=>select("pair")
-  el("showRun").onclick=()=>select("local")
   el("export").onclick=()=>download("evidence",{source:sources[source].label,run,checks},"frame17-"+source+".json")
   el("load").onclick=()=>el("file").click()
   el("file").onchange=async e=>{
